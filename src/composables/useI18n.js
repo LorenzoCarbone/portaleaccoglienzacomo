@@ -12,9 +12,12 @@ import hi from '../locales/hi.json'
 import sw from '../locales/sw.json'
 import tr from '../locales/tr.json'
 import ro from '../locales/ro.json'
+import ru from '../locales/ru.json'
+import uk from '../locales/uk.json'
 
-const locales = { it, en, fr, es, ro, ar, ur, hi, sw, tr }
+const locales = { it, en, fr, es, ro, ru, ar, ur, hi, uk, sw, tr }
 
+const hasSavedLanguage = ref(Boolean(localStorage.getItem('vicini_lang')))
 const currentLangCode = ref(localStorage.getItem('vicini_lang') || 'it')
 
 /**
@@ -108,6 +111,7 @@ export function useI18n() {
   const selectLanguage = (code) => {
     if (languages[code]) {
       currentLangCode.value = code
+      hasSavedLanguage.value = true
       localStorage.setItem('vicini_lang', code)
       if (typeof window !== 'undefined' && window.OneSignalDeferred) {
         window.OneSignalDeferred.push(async function(OneSignal) {
@@ -224,6 +228,7 @@ export function useI18n() {
     currentLangCode,
     currentLang,
     isRTL,
+    hasSavedLanguage,
     selectLanguage,
     t,
     extractText,

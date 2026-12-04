@@ -46,20 +46,11 @@
       </a>
     </div>
 
-    <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-4 shadow-sm">
+    <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-3 shadow-sm">
       <h3 class="font-bold text-slate-800 text-base uppercase tracking-wider text-brand-700">
         {{ t('em_street_unit_title') }}
       </h3>
       <p class="text-sm text-slate-600 leading-relaxed">{{ t('em_street_unit_desc') }}</p>
-      <div class="pt-2 flex flex-wrap gap-3">
-        <a
-          href="tel:+390310000000"
-          class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-5 py-3 rounded-xl text-sm flex items-center gap-2.5 transition"
-        >
-          <i class="fa-solid fa-phone text-brand-600 text-base"></i>
-          <span>{{ t('call_coordination') }}</span>
-        </a>
-      </div>
     </div>
   </main>
 </template>

@@ -29,6 +29,7 @@
         :is-r-t-l="isRTL"
         :t="t"
         @select-suggestion="searchQuery = $event"
+        @share-app="openAppShareModal(currentLangCode)"
       />
 
       <!-- Filtro Categorie con scorrimento automatico elegante -->
@@ -198,13 +199,14 @@
     <!-- Modale Condivisione -->
     <ShareModal
       :service="activeShareService"
+      :is-app-share="isSharingApp"
       v-model:share-lang="shareLang"
       :languages="languages"
       :is-copied="isCopied"
       :is-r-t-l="isRTL"
       :t="t"
       :translate-field="translateField"
-      @close="activeShareService = null"
+      @close="closeShareModal"
       @share="executeShare"
     />
 
@@ -253,6 +255,13 @@
       @dismiss="dismissPushPrompt"
       @accept="acceptPushPrompt"
     />
+
+    <!-- Modale Scelta Lingua al Primo Ingresso -->
+    <LanguageWelcomeModal
+      :is-open="showLanguageWelcome"
+      :languages="languages"
+      @select="handleInitialLanguageSelect"
+    />
   </div>
 </template>
 
@@ -287,6 +296,7 @@ import AdminDashboard from './components/admin/AdminDashboard.vue'
 import InstallAppModal from './components/layout/InstallAppModal.vue'
 import PwaInstallBanner from './components/layout/PwaInstallBanner.vue'
 import PushNotificationPromptModal from './components/layout/PushNotificationPromptModal.vue'
+import LanguageWelcomeModal from './components/layout/LanguageWelcomeModal.vue'
 import { usePushNotifications, sendOneSignalPush } from './composables/usePushNotifications'
 
 // 1. i18n
@@ -295,6 +305,7 @@ const {
   currentLangCode,
   currentLang,
   isRTL,
+  hasSavedLanguage,
   selectLanguage,
   t,
   extractText,
@@ -303,6 +314,12 @@ const {
   generateTemplateText,
   buildMultilangObjFromTemplate
 } = useI18n()
+
+const showLanguageWelcome = ref(!hasSavedLanguage.value)
+const handleInitialLanguageSelect = (code) => {
+  selectLanguage(code)
+  showLanguageWelcome.value = false
+}
 
 // 2. Auth
 const {
@@ -336,6 +353,7 @@ const {
   getNavigationUrl,
   activeModalService,
   activeShareService,
+  isSharingApp,
   shareLang,
   isCopied,
   highlightedServiceId,
@@ -343,6 +361,8 @@ const {
   goToService,
   focusServiceCard,
   openShareModal,
+  openAppShareModal,
+  closeShareModal,
   executeShare,
   selectedServices,
   isDeleting,

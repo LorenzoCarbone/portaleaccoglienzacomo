@@ -336,7 +336,9 @@ export function usePushNotifications() {
           hi: 'सूचना प्रणाली परीक्षण',
           sw: 'Jaribio la mfumo wa arifa',
           tr: 'Bildirim Sistemi Testi',
-          ro: 'Test sistem de notificări'
+          ro: 'Test sistem de notificări',
+          ru: 'Тест системы уведомлений',
+          uk: 'Тест системи сповіщень'
         },
         content: {
           it: 'Questo è un messaggio di TEST del sistema di notifica di Vicini di Strada Como. Non è richiesta alcuna azione.',
@@ -348,7 +350,9 @@ export function usePushNotifications() {
           hi: 'यह Vicini di Strada Como सूचना प्रणाली का एक परीक्षण संदेश है। किसी कार्रवाई की आवश्यकता नहीं है।',
           sw: 'Huu ni ujumbe wa MAJARIBIO kutoka kwa mfumo wa arifa wa Vicini di Strada Como. Hakuna hatua inayohitajika.',
           tr: 'Bu, Vicini di Strada Como bildirim sisteminin bir TEST mesajıdır. Herhangi bir işlem gerekmemektedir.',
-          ro: 'Acesta este un mesaj de TEST al sistemului de notificări Vicini di Strada Como. Nu este necesară nicio acțiune.'
+          ro: 'Acesta este un mesaj de TEST al sistemului de notificări Vicini di Strada Como. Nu este necesară nicio acțiune.',
+          ru: 'Это ТЕСТОВОЕ сообщение системы уведомлений Vicini di Strada Como. Никаких действий не требуется.',
+          uk: 'Це ТЕСТОВЕ повідомлення системи сповіщень Vicini di Strada Como. Жодних дій не потрібно.'
         },
         url: 'https://lorenzocarbone.github.io/portaleaccoglienzacomo/?tab=news'
       })

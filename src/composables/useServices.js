@@ -5,6 +5,7 @@ import languages from '../config/languages.json'
 import { parseServiceHoursData } from './useI18n'
 
 const PORTA_APERTA_ID = 'c163e7c5-3527-48be-8fa1-744c9bba903e'
+const LEGAMI_ID = 'b1f788eb-c2cd-40de-8e4b-9cbeaf6d3ccf'
 
 const dbServices = ref([])
 const isLoading = ref(true)
@@ -18,6 +19,7 @@ const highlightedServiceId = ref(null)
 
 const activeModalService = ref(null)
 const activeShareService = ref(null)
+const isSharingApp = ref(false)
 const shareLang = ref('it')
 const isCopied = ref(false)
 
@@ -192,9 +194,22 @@ export function useServices(i18nHelpers = {}) {
   }
 
   const openShareModal = (service, currentLangCode = 'it') => {
+    isSharingApp.value = false
     activeShareService.value = service
     shareLang.value = currentLangCode
     isCopied.value = false
+  }
+
+  const openAppShareModal = (currentLangCode = 'it') => {
+    activeShareService.value = null
+    isSharingApp.value = true
+    shareLang.value = currentLangCode
+    isCopied.value = false
+  }
+
+  const closeShareModal = () => {
+    activeShareService.value = null
+    isSharingApp.value = false
   }
 
   const generateShareText = (service, langCode) => {
@@ -203,6 +218,7 @@ export function useServices(i18nHelpers = {}) {
     const address = service.address || ''
     const phone = service.phone || ''
     const email = service.email || ''
+    const instagram = service.instagram || (service.id === LEGAMI_ID ? '@facciamolegami' : '')
     const mapLink = address ? getNavigationUrl(address) : ''
     const hours = formatHours(service.hours, langCode)
 
@@ -222,23 +238,48 @@ export function useServices(i18nHelpers = {}) {
 
     if (phone) message += `${t('share_text_phone', {}, langCode)} ${phone}\n`
     if (email) message += `${t('share_text_email', {}, langCode)} ${email}\n`
+    if (instagram) {
+      const handle = instagram.startsWith('@') ? instagram : `@${instagram}`
+      message += `${t('share_text_instagram', {}, langCode)} ${handle} (https://www.instagram.com/${handle.replace(/^@/, '')}/)\n`
+    }
     if (mapLink) message += `\n${t('share_text_map', {}, langCode)}\n${mapLink}`
 
     return message
   }
 
+  const getAppShareUrl = () => {
+    if (typeof window !== 'undefined' && window.location?.origin && window.location.origin.startsWith('http')) {
+      return `${window.location.origin}${window.location.pathname}`
+    }
+    return 'https://lorenzocarbone.github.io/portaleaccoglienzacomo/'
+  }
+
+  const generateAppShareText = (langCode) => {
+    const title = t('share_app_text_title', {}, langCode)
+    const body = t('share_app_text_body', {}, langCode)
+    return `*${title}*\n${body}\n\n🔗 ${getAppShareUrl()}`
+  }
+
   const executeShare = async (method) => {
-    if (!activeShareService.value) return
-    const text = generateShareText(activeShareService.value, shareLang.value)
+    if (!activeShareService.value && !isSharingApp.value) return
+    const text = isSharingApp.value
+      ? generateAppShareText(shareLang.value)
+      : generateShareText(activeShareService.value, shareLang.value)
     const encodedText = encodeURIComponent(text)
 
     if (method === 'whatsapp') {
       window.open(`https://wa.me/?text=${encodedText}`, '_blank')
     } else if (method === 'telegram') {
-      window.open(`https://t.me/share/url?url=&text=${encodedText}`, '_blank')
+      const tgUrl = isSharingApp.value ? encodeURIComponent(getAppShareUrl()) : ''
+      const tgText = isSharingApp.value
+        ? encodeURIComponent(`*${t('share_app_text_title', {}, shareLang.value)}*\n${t('share_app_text_body', {}, shareLang.value)}`)
+        : encodedText
+      window.open(`https://t.me/share/url?url=${tgUrl}&text=${tgText}`, '_blank')
     } else if (method === 'email') {
-      const subjectName = extractText(activeShareService.value.name, shareLang.value) || ''
-      const subject = encodeURIComponent('Info: ' + subjectName)
+      const subjectName = isSharingApp.value
+        ? t('share_app_text_title', {}, shareLang.value)
+        : (extractText(activeShareService.value.name, shareLang.value) || '')
+      const subject = encodeURIComponent(isSharingApp.value ? subjectName : 'Info: ' + subjectName)
       window.location.href = `mailto:?subject=${subject}&body=${encodedText}`
     } else if (method === 'copy') {
       try {
@@ -581,6 +622,7 @@ export function useServices(i18nHelpers = {}) {
     getNavigationUrl,
     activeModalService,
     activeShareService,
+    isSharingApp,
     shareLang,
     isCopied,
     highlightedServiceId,
@@ -588,6 +630,8 @@ export function useServices(i18nHelpers = {}) {
     goToService,
     focusServiceCard,
     openShareModal,
+    openAppShareModal,
+    closeShareModal,
     executeShare,
     selectedServices,
     isDeleting,

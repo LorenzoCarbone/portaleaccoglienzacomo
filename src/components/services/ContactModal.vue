@@ -59,6 +59,25 @@
         </a>
 
         <a
+          v-if="instagramHandle"
+          :href="instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-fuchsia-50 via-pink-50 to-amber-50 hover:from-fuchsia-100 hover:via-pink-100 hover:to-amber-100 border border-pink-200 text-slate-800 font-semibold transition group"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-fuchsia-600 via-pink-600 to-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <div>
+              <span class="text-xs text-pink-700 block font-normal">{{ t('open_instagram') }}</span>
+              <span class="text-sm font-bold">{{ instagramHandle }}</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-pink-500"></i>
+        </a>
+
+        <a
           :href="getNavigationUrl(service.address)"
           target="_blank"
           rel="noopener noreferrer"
@@ -88,7 +107,9 @@
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   service: Object,
   isRTL: Boolean,
   t: Function,
@@ -97,4 +118,16 @@ defineProps({
 })
 
 defineEmits(['close'])
+
+const instagramHandle = computed(() => {
+  if (!props.service) return ''
+  const raw = props.service.instagram || (props.service.id === 'b1f788eb-c2cd-40de-8e4b-9cbeaf6d3ccf' ? '@facciamolegami' : '')
+  if (!raw) return ''
+  return raw.startsWith('@') ? raw : `@${raw}`
+})
+
+const instagramUrl = computed(() => {
+  if (!instagramHandle.value) return '#'
+  return `https://www.instagram.com/${instagramHandle.value.replace(/^@/, '')}/`
+})
 </script>

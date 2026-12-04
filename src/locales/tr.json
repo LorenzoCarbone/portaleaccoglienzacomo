@@ -37,7 +37,7 @@
   "copied_success": "Kopyalandı!",
   "show_more": "Daha fazla göster",
   "show_less": "Daha az göster",
-  "news_page_title": "Son Güncellemeler",
+  "news_page_title": "Koordinasyondan Güncellemeler",
   "news_page_sub": "Saat değişiklikleri veya acil durumlar hakkında anlık bildirimler.",
   "priority_urgent": "Acil",
   "priority_info": "Bilgi",
@@ -114,7 +114,7 @@
   "temp_info_label": "Geçici Bilgi / Saatler",
   "news_loading": "Haberler yükleniyor...",
   "news_empty_title": "Şu anda haber yok",
-  "news_empty_sub": "Sokak ekipleri ve hizmetlerden gelen güncellemeler burada görünecektir.",
+  "news_empty_sub": "Koordinasyon ve hizmetlerden gelen güncellemeler burada görünecektir.",
   "push_active_title": "Bildirimler aktif",
   "push_inactive_title": "Uyarı ve bildirimleri alın",
   "push_active_badge": "Aktif",
@@ -165,5 +165,12 @@
   "push_ios_home_sub": "iPhone'da önce uygulamayı Ana Ekrana eklemeniz gerekir:",
   "push_ios_home_step1": "Safari'de alttaki Paylaş düğmesine → Ana Ekrana Ekle'ye dokunun.",
   "push_ios_home_step2": "Yeni simgeden uygulamayı açın ve Bildirimleri Etkinleştir düğmesine basın.",
-  "go_to_porta_aperta": "Porta Aperta'ya Git"
+  "go_to_porta_aperta": "Porta Aperta'ya Git",
+  "open_instagram": "Instagram sayfasını ziyaret et",
+  "share_text_instagram": "📸 Instagram:",
+  "share_app_btn": "Paylaş",
+  "share_app_title": "Vicini di Strada'yı Paylaş",
+  "share_app_sub": "Uygulamayı ve hizmet haritasını ihtiyacı olanlara gönderin",
+  "share_app_text_title": "Vicini di Strada Como – Hizmet Haritası",
+  "share_app_text_body": "Como'daki aşevlerini, barınakları, duşları, sağlık hizmetlerini, danışma noktalarını ve acil durum numaralarını kendi dilinizde anlık olarak bulun."
 }

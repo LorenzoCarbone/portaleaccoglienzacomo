@@ -259,13 +259,13 @@
     </div>
 
     <div class="p-5 pt-0 grid grid-cols-3 gap-2 sm:gap-3">
-      <!-- Tasto Contatta -->
+      <!-- Tasto Contatti -->
       <button
         @click="$emit('open-contact', service)"
         :title="t('btn_contact')"
         class="w-full h-full bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
       >
-        <i class="fa-solid fa-phone text-xl sm:text-lg sm:text-brand-600 shrink-0"></i>
+        <i class="fa-solid fa-address-book text-xl sm:text-lg sm:text-brand-600 shrink-0"></i>
         <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_contact') }}</span>
       </button>
 

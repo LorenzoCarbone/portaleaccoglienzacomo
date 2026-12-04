@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="service"
+    v-if="service || isAppShare"
     @click.self="$emit('close')"
     class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn"
   >
@@ -14,8 +14,12 @@
             <i class="fa-solid fa-share-nodes"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-800 text-lg leading-tight">{{ t('share_title') }}</h3>
-            <p class="text-xs text-slate-500 truncate max-w-[200px]">{{ translateField(service, 'name') }}</p>
+            <h3 class="font-bold text-slate-800 text-lg leading-tight">
+              {{ isAppShare ? t('share_app_title') : t('share_title') }}
+            </h3>
+            <p class="text-xs text-slate-500 truncate max-w-[230px]">
+              {{ isAppShare ? t('share_app_sub') : translateField(service, 'name') }}
+            </p>
           </div>
         </div>
         <button
@@ -84,6 +88,7 @@
 <script setup>
 defineProps({
   service: Object,
+  isAppShare: Boolean,
   shareLang: String,
   languages: Object,
   isCopied: Boolean,

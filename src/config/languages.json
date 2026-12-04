@@ -24,6 +24,11 @@
     "flag": "🇷🇴",
     "rtl": false
   },
+  "ru": {
+    "name": "Русский",
+    "flag": "🇷🇺",
+    "rtl": false
+  },
   "ar": {
     "name": "العربية (Arabo)",
     "flag": "🇸🇦",
@@ -37,6 +42,11 @@
   "hi": {
     "name": "हिन्दी (Indiano)",
     "flag": "🇮🇳",
+    "rtl": false
+  },
+  "uk": {
+    "name": "Українська",
+    "flag": "🇺🇦",
     "rtl": false
   },
   "sw": {
