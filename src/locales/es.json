@@ -173,5 +173,6 @@
   "share_app_sub": "Envía la aplicación y el mapa de servicios a quien lo necesite",
   "share_app_text_title": "Vicini di Strada Como – Mapa de Servicios",
   "share_app_text_body": "Encuentra comedores, albergues, duchas, atención médica, puntos de información y números de emergencia en Como en tiempo real, en tu idioma.",
-  "share_app_banner_title": "¿Conoces a alguien a quien le pueda servir? ¡Comparte el mapa!"
+  "share_app_banner_title": "¿Conoces a alguien a quien le pueda servir? ¡Comparte el mapa!",
+  "emergency_modal_btn": "Ver aviso completo"
 }

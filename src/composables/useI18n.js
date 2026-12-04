@@ -113,15 +113,6 @@ export function useI18n() {
       currentLangCode.value = code
       hasSavedLanguage.value = true
       localStorage.setItem('vicini_lang', code)
-      if (typeof window !== 'undefined' && window.OneSignalDeferred) {
-        window.OneSignalDeferred.push(async function(OneSignal) {
-          if (OneSignal.User && OneSignal.User.setLanguage) {
-            try {
-              await OneSignal.User.setLanguage(code)
-            } catch (e) {}
-          }
-        })
-      }
     }
   }
 

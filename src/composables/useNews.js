@@ -2,7 +2,6 @@ import { ref, computed } from 'vue'
 import { supabase, alertsChannel } from '../lib/supabase'
 import organizations from '../config/organizations.json'
 import languages from '../config/languages.json'
-import { sendOneSignalPush } from './usePushNotifications'
 
 const globalNews = ref([])
 const isLoadingNews = ref(true)
@@ -238,44 +237,7 @@ export function useNews(buildMultilangObjFromTemplate = null, servicesRef = null
         insertedItem = data?.[0]
       }
 
-      // Recupera il nome del servizio collegato (se presente)
-      let serviceName = ''
-      if (newsForm.value.related_service_id && servicesRef?.value) {
-        const found = servicesRef.value.find(s => s.id === newsForm.value.related_service_id)
-        if (found) {
-          serviceName = found.name || ''
-        }
-      }
-
-      // 1. Spedisci notifica push globale a tutti i telefoni tramite OneSignal se abilitato (default: attivo)
-      let pushFeedback = ''
-      if (newsForm.value.sendPushNotification !== false) {
-        try {
-          const pushRes = await sendOneSignalPush({
-            title: payload.title,
-            content: payload.content,
-            type: payload.type,
-            priority: payload.priority,
-            association_id: payload.association_id,
-            serviceName: serviceName,
-            url: 'https://lorenzocarbone.github.io/portaleaccoglienzacomo/?tab=news',
-            newsId: insertedItem?.id || newsForm.value.id
-          })
-          if (pushRes?.errors && pushRes.errors.length > 0) {
-            if (pushRes.errors.some(e => typeof e === 'string' && e.includes('All included players are not subscribed'))) {
-              pushFeedback = ' (Attenzione: nessun dispositivo è attualmente iscritto alle notifiche!)'
-            } else {
-              pushFeedback = ` (Errore invio notifica: ${pushRes.errors.join(', ')})`
-            }
-          } else if (pushRes?.id) {
-            pushFeedback = ' (notifica push inviata!)'
-          }
-        } catch (pushErr) {
-          console.warn('[OneSignal] Errore invio push:', pushErr)
-        }
-      }
-
-      // 2. Invia broadcast Realtime di supporto per aggiornare le schede aperte
+      // Invia broadcast Realtime di supporto per aggiornare le schede aperte
       try {
         await alertsChannel.send({
           type: 'broadcast',
@@ -289,7 +251,7 @@ export function useNews(buildMultilangObjFromTemplate = null, servicesRef = null
       }
 
       await fetchNews()
-      alert(newsForm.value.id ? `Notizia aggiornata!${pushFeedback}` : `Notizia pubblicata!${pushFeedback}`)
+      alert(newsForm.value.id ? `Notizia aggiornata!` : `Notizia pubblicata!`)
       cancelEditingNews()
     } catch (err) {
       alert('Errore pubblicazione: ' + err.message)
@@ -367,39 +329,6 @@ export function useNews(buildMultilangObjFromTemplate = null, servicesRef = null
       insertedItem = data?.[0]
     }
 
-    let serviceName = ""
-    if (alertItem.related_service_id && servicesRef?.value) {
-      const found = servicesRef.value.find(s => s.id === alertItem.related_service_id)
-      if (found) serviceName = found.name || ""
-    }
-
-    let pushFeedback = ""
-    if (alertItem.sendPushNotification !== false) {
-      try {
-        const pushRes = await sendOneSignalPush({
-          title: payload.title,
-          content: payload.content,
-          type: payload.type,
-          priority: payload.priority,
-          association_id: payload.association_id,
-          serviceName,
-          url: "https://lorenzocarbone.github.io/portaleaccoglienzacomo/?tab=news",
-          newsId: insertedItem?.id || alertItem.id
-        })
-        if (pushRes?.errors && pushRes.errors.length > 0) {
-          if (pushRes.errors.some(e => typeof e === "string" && e.includes("All included players are not subscribed"))) {
-            pushFeedback = " (Attenzione: nessun dispositivo attualmente iscritto alle notifiche)"
-          } else {
-            pushFeedback = ` (Errore invio notifica: ${pushRes.errors.join(", ")})`
-          }
-        } else if (pushRes?.id) {
-          pushFeedback = " (notifica push inviata!)"
-        }
-      } catch (pushErr) {
-        console.warn("[OneSignal] Errore invio push:", pushErr)
-      }
-    }
-
     try {
       await alertsChannel.send({
         type: "broadcast",
@@ -409,7 +338,7 @@ export function useNews(buildMultilangObjFromTemplate = null, servicesRef = null
     } catch (e) {}
 
     await fetchNews()
-    return { insertedItem, pushFeedback }
+    return { insertedItem }
   }
 
   const parseAlertObjectFromSnippet = async (rawCode) => {
@@ -457,7 +386,7 @@ export function useNews(buildMultilangObjFromTemplate = null, servicesRef = null
   const executeNewsSnippet = async (rawCode) => {
     const cleaned = stripCodeFences(rawCode)
     if (!cleaned) return false
-    const confirmed = confirm("Vuoi pubblicare subito questo avviso e inviare la relativa notifica push?")
+    const confirmed = confirm("Vuoi pubblicare subito questo avviso?")
     if (!confirmed) return false
     savingNewsId.value = true
     try {
@@ -467,28 +396,25 @@ export function useNews(buildMultilangObjFromTemplate = null, servicesRef = null
         const items = Array.isArray(parsed) ? parsed : [parsed]
         for (const item of items) {
           const res = await publishNewsAlert(item)
-          if (res.pushFeedback) feedbacks.push(res.pushFeedback)
-        }
+          }
       } else {
         let calledPublish = false
         const wrappedPublish = async (item) => {
           calledPublish = true
           const res = await publishNewsAlert(item)
-          if (res.pushFeedback) feedbacks.push(res.pushFeedback)
           return res
         }
         const varMatch = cleaned.match(/^(?:const|let|var)\s+([a-zA-Z_$][\w$]*)\s*=/)
         const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor
         const body = varMatch && !cleaned.includes("publishNews") && !cleaned.includes("supabase") ? `${cleaned}\nreturn ${varMatch[1]};` : cleaned
-        const executor = new AsyncFunction("publishNews", "supabase", "sendOneSignalPush", "services", "globalNews", "fetchNews", body)
-        const ret = await executor(wrappedPublish, supabase, sendOneSignalPush, servicesRef?.value || [], globalNews.value, fetchNews)
+        const executor = new AsyncFunction("publishNews", "supabase", "services", "globalNews", "fetchNews", body)
+        const ret = await executor(wrappedPublish, supabase, servicesRef?.value || [], globalNews.value, fetchNews)
         if (!calledPublish && ret && typeof ret === "object") {
           const items = Array.isArray(ret) ? ret : [ret]
           for (const item of items) {
             if (item?.title || item?.content) {
               const res = await publishNewsAlert(item)
-              if (res.pushFeedback) feedbacks.push(res.pushFeedback)
-            }
+              }
           }
         }
       }

@@ -173,5 +173,6 @@
   "share_app_sub": "Send the app and services map to anyone who needs it",
   "share_app_text_title": "Vicini di Strada Como – Services Map",
   "share_app_text_body": "Find soup kitchens, shelters, showers, medical care, help desks, and emergency numbers in Como in real time, in your language.",
-  "share_app_banner_title": "Know someone who might need this? Share the map!"
+  "share_app_banner_title": "Know someone who might need this? Share the map!",
+  "emergency_modal_btn": "View full notice"
 }

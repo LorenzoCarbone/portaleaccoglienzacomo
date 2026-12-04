@@ -56,8 +56,6 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,ttf}'],
-        globIgnores: ['**/OneSignalSDKWorker.js', '**/push/**'],
-        navigateFallbackDenylist: [/^\/portaleaccoglienzacomo\/push\/onesignal\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true

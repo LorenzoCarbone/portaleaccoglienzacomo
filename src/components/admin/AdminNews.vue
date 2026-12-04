@@ -10,14 +10,6 @@
         </div>
         <div class="flex flex-wrap gap-2 shrink-0 w-full sm:w-auto justify-end">
           <button
-            @click="testPushAlert"
-            class="bg-white/20 hover:bg-white/30 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-white/30 flex items-center gap-2 transition active:scale-95"
-            title="Invia una notifica push di prova su questo telefono"
-          >
-            <i class="fa-solid fa-bell"></i>
-            <span>Test Notifica</span>
-          </button>
-          <button
             @click="showSnippetPanel = !showSnippetPanel"
             type="button"
             class="font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border flex items-center gap-2 transition active:scale-95 cursor-pointer"
@@ -46,7 +38,7 @@
             <div>
               <h3 class="font-bold text-slate-800 text-base">Invia Avviso tramite Snippet</h3>
               <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                Incolla qui il codice dell'avviso multilingua: puoi aprirlo in anteprima nell'editor oppure pubblicarlo e inviare subito la notifica push.
+                Incolla qui il codice dell'avviso multilingua: puoi aprirlo in anteprima nell'editor oppure pubblicarlo subito.
               </p>
             </div>
           </div>
@@ -560,7 +552,6 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { usePushNotifications } from '../../composables/usePushNotifications'
 import organizations from '../../config/organizations.json'
 
 const props = defineProps({
@@ -596,8 +587,6 @@ const emit = defineEmits([
   'preview-snippet',
   'execute-snippet'
 ])
-
-const { sendTestNotification } = usePushNotifications()
 
 const showSnippetPanel = ref(false)
 const showInlineSnippet = ref(false)
@@ -659,10 +648,6 @@ const handleDeleteAll = () => {
   emit('delete-multiple', allIds)
 }
 
-const testPushAlert = async () => {
-  await sendTestNotification()
-}
-
 const selectedNewLang = ref('')
 
 const selectedNewsTemplate = computed(() => {
@@ -711,56 +696,4 @@ const handleDeleteLang = (lang) => {
   emit('delete-lang', lang)
 }
 
-const pushPreviewTitle = computed(() => {
-  const isEmergency = props.newsForm.type === 'emergency'
-  const isUpdate = props.newsForm.type === 'service_update' || props.newsForm.type === 'change'
-  const emoji = isEmergency ? '⚠️ ' : (isUpdate ? '🔄 ' : '📢 ')
-
-  let sName = ''
-  if (props.newsForm?.related_service_id) {
-    const s = props.services?.find(srv => srv.id === props.newsForm.related_service_id)
-    if (s) {
-      sName = props.translateField ? props.translateField(s, 'name') : (typeof s.name === 'object' ? (s.name.it || Object.values(s.name)[0]) : s.name)
-    }
-  }
-
-  let rawTitle = ''
-  if (props.newsForm.useCustomText) {
-    rawTitle = props.newsForm.customTitle?.it || props.newsForm.customTitle?.es || props.newsForm.customTitle?.en || ''
-  } else if (props.generateTemplateText && props.newsForm.template) {
-    rawTitle = props.generateTemplateText(props.newsForm.template, props.newsForm.templateParams, 'it', true)
-  }
-
-  if (!rawTitle) rawTitle = 'Avviso per i servizi'
-
-  let prefix = ''
-  if (sName && !sName.toLowerCase().includes('vicini di strada')) {
-    prefix = !rawTitle.toLowerCase().includes(sName.toLowerCase()) ? `${sName} • ` : ''
-  }
-
-  return `${emoji}${prefix}${rawTitle}`
-})
-
-const pushPreviewBody = computed(() => {
-  let sName = ''
-  if (props.newsForm?.related_service_id) {
-    const s = props.services?.find(srv => srv.id === props.newsForm.related_service_id)
-    if (s) {
-      sName = props.translateField ? props.translateField(s, 'name') : (typeof s.name === 'object' ? (s.name.it || Object.values(s.name)[0]) : s.name)
-    }
-  }
-
-  let rawText = ''
-  if (props.newsForm.useCustomText) {
-    rawText = props.newsForm.customContent?.it || props.newsForm.customContent?.es || props.newsForm.customContent?.en || ''
-  } else if (props.generateTemplateText && props.newsForm.template) {
-    rawText = props.generateTemplateText(props.newsForm.template, props.newsForm.templateParams, 'it', false)
-  }
-
-  if (!rawText) return 'Dettagli dell\'avviso...'
-  if (sName && !rawText.toLowerCase().includes(sName.toLowerCase())) {
-    return `${sName}: ${rawText}`
-  }
-  return rawText
-})
 </script>

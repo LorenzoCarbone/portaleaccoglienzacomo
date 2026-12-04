@@ -272,12 +272,16 @@
       @install="installPwa"
     />
 
-    <!-- Modale Richiesta Notifiche Push (All'apertura dell'app) -->
-    <PushNotificationPromptModal
-      :is-open="showPushPromptModal"
-      @close="showPushPromptModal = false"
-      @dismiss="dismissPushPrompt"
-      @accept="acceptPushPrompt"
+    <!-- Modale Notifica d'Emergenza in Sovraimpressione -->
+    <EmergencyAlertModal
+      :news="activeEmergencyNews"
+      :is-r-t-l="isRTL"
+      :t="t"
+      :translate-field="translateField"
+      :format-news-date="formatNewsDate"
+      :get-service-name="getServiceName"
+      @close="dismissEmergencyModal"
+      @open-news="openEmergencyNewsFromModal"
     />
 
     <!-- Modale Scelta Lingua al Primo Ingresso -->
@@ -290,7 +294,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 
 // Configurations
 import categories from './config/categories.json'
@@ -319,9 +323,8 @@ import AdminModal from './components/admin/AdminModal.vue'
 import AdminDashboard from './components/admin/AdminDashboard.vue'
 import InstallAppModal from './components/layout/InstallAppModal.vue'
 import PwaInstallBanner from './components/layout/PwaInstallBanner.vue'
-import PushNotificationPromptModal from './components/layout/PushNotificationPromptModal.vue'
+import EmergencyAlertModal from './components/news/EmergencyAlertModal.vue'
 import LanguageWelcomeModal from './components/layout/LanguageWelcomeModal.vue'
-import { usePushNotifications, sendOneSignalPush } from './composables/usePushNotifications'
 
 // 1. i18n
 const {
@@ -495,21 +498,38 @@ const isIOS = ref(false)
 const deferredPrompt = ref(null)
 const openAppModal = ref(false)
 
-// Push Notifications State & Prompt
-const { subscribeToPush, checkExistingSubscription } = usePushNotifications()
-const showPushPromptModal = ref(false)
+// Notifica d'Emergenza in Sovraimpressione (Notifiche in-app)
+const dismissedEmergencyIds = ref(new Set())
 
-const acceptPushPrompt = async () => {
-  showPushPromptModal.value = false
-  await subscribeToPush()
+const activeEmergencyNews = computed(() => {
+  if (showLanguageWelcome.value) return null
+  if (activeTab.value === 'news' || activeTab.value === 'admin_dashboard') return null
+  if (!Array.isArray(globalNews.value) || globalNews.value.length === 0) return null
+  return globalNews.value.find(n => n.type === 'emergency' && !dismissedEmergencyIds.value.has(n.id)) || null
+})
+
+const dismissEmergencyModal = () => {
+  if (activeEmergencyNews.value?.id) {
+    const next = new Set(dismissedEmergencyIds.value)
+    next.add(activeEmergencyNews.value.id)
+    dismissedEmergencyIds.value = next
+  }
 }
 
-const dismissPushPrompt = () => {
-  showPushPromptModal.value = false
-  localStorage.setItem('vds_push_prompt_dismissed', 'true')
+const openEmergencyNewsFromModal = (news) => {
+  if (news?.id) {
+    const next = new Set(dismissedEmergencyIds.value)
+    next.add(news.id)
+    dismissedEmergencyIds.value = next
+  }
+  activeTab.value = 'news'
+  markNewsAsRead()
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 }
 
-// Aggiornamento Notizie in Tempo Reale (Le notifiche di sistema sono gestite esclusivamente da OneSignal)
+// Aggiornamento Notizie in Tempo Reale
 const handleIncomingNewsNotification = () => {
   fetchNews()
 }
@@ -613,8 +633,8 @@ const executeImportCode = async () => {
   if (!confirmed) return
   try {
     const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor
-    const executor = new AsyncFunction('supabase', 'dbServices', 'fixedOrganizations', 'fetchServices', 'dbTags', 'fetchTags', 'publishNews', 'sendOneSignalPush', 'globalNews', 'fetchNews', importCode.value)
-    await executor(supabase, dbServices.value, organizations, fetchServices, dbTags.value, fetchTags, publishNewsAlert, sendOneSignalPush, globalNews.value, fetchNews)
+    const executor = new AsyncFunction('supabase', 'dbServices', 'fixedOrganizations', 'fetchServices', 'dbTags', 'fetchTags', 'publishNews', 'globalNews', 'fetchNews', importCode.value)
+    await executor(supabase, dbServices.value, organizations, fetchServices, dbTags.value, fetchTags, publishNewsAlert, globalNews.value, fetchNews)
     alert('Codice eseguito con successo e dati aggiornati!')
     importCode.value = ''
   } catch (e) {
@@ -674,35 +694,10 @@ onMounted(() => {
     }
   })
 
-  // Ascolta click su notifiche OneSignal sia su PC che su smartphone
-  if (typeof window !== 'undefined' && window.OneSignalDeferred) {
-    window.OneSignalDeferred.push(function(OneSignal) {
-      if (OneSignal.Notifications && OneSignal.Notifications.addEventListener) {
-        OneSignal.Notifications.addEventListener('click', () => {
-          activeTab.value = 'news'
-          markNewsAsRead()
-        })
-      }
-    })
-  }
-
   fetchTags()
   fetchServices()
   fetchNews()
   checkAuthSession()
-  checkExistingSubscription()
-
-  // Sincronizza lingua corrente su OneSignal
-  if (typeof window !== 'undefined' && window.OneSignalDeferred) {
-    window.OneSignalDeferred.push(async function(OneSignal) {
-      const lang = currentLangCode.value || localStorage.getItem('vicini_lang') || 'it'
-      if (OneSignal.User && OneSignal.User.setLanguage) {
-        try {
-          await OneSignal.User.setLanguage(lang)
-        } catch (e) {}
-      }
-    })
-  }
 
   // Rileva se l'app è aperta come applicazione autonoma (standalone)
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
