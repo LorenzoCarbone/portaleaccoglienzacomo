@@ -168,9 +168,10 @@
   "go_to_porta_aperta": "Voir Porta Aperta",
   "open_instagram": "Voir la page Instagram",
   "share_text_instagram": "📸 Instagram :",
-  "share_app_btn": "Partager",
+  "share_app_btn": "Partager Site / App",
   "share_app_title": "Partager Vicini di Strada",
   "share_app_sub": "Envoyez l'application et la carte des services à ceux qui en ont besoin",
   "share_app_text_title": "Vicini di Strada Como – Carte des Services",
-  "share_app_text_body": "Trouvez des cantines, hébergements, douches, soins médicaux, guichets d'aide et numéros d'urgence à Côme en temps réel, dans votre langue."
+  "share_app_text_body": "Trouvez des cantines, hébergements, douches, soins médicaux, guichets d'aide et numéros d'urgence à Côme en temps réel, dans votre langue.",
+  "share_app_banner_title": "Vous connaissez quelqu'un qui en a besoin ? Partagez la carte !"
 }

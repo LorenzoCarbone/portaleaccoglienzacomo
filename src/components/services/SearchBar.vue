@@ -5,18 +5,7 @@
     </div>
 
     <div class="relative z-10 max-w-2xl">
-      <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
-        <h2 class="text-2xl sm:text-3xl font-bold leading-tight">{{ t('welcome_title') }}</h2>
-        <button
-          type="button"
-          @click="$emit('share-app')"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 shadow-sm backdrop-blur-sm transition active:scale-95 cursor-pointer shrink-0"
-          :title="t('share_app_title')"
-        >
-          <i class="fa-solid fa-share-nodes text-emerald-300"></i>
-          <span>{{ t('share_app_btn') }}</span>
-        </button>
-      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2">{{ t('welcome_title') }}</h2>
       <p class="text-brand-100 text-sm sm:text-base mb-6">{{ t('welcome_sub') }}</p>
 
       <div class="relative">
@@ -71,5 +60,5 @@ defineProps({
   t: Function
 })
 
-defineEmits(['update:modelValue', 'select-suggestion', 'share-app'])
+defineEmits(['update:modelValue', 'select-suggestion'])
 </script>

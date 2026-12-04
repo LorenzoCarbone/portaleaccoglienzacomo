@@ -45,13 +45,6 @@
         </div>
       </a>
     </div>
-
-    <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-3 shadow-sm">
-      <h3 class="font-bold text-slate-800 text-base uppercase tracking-wider text-brand-700">
-        {{ t('em_street_unit_title') }}
-      </h3>
-      <p class="text-sm text-slate-600 leading-relaxed">{{ t('em_street_unit_desc') }}</p>
-    </div>
   </main>
 </template>
 

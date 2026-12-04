@@ -29,8 +29,32 @@
         :is-r-t-l="isRTL"
         :t="t"
         @select-suggestion="searchQuery = $event"
-        @share-app="openAppShareModal(currentLangCode)"
       />
+
+      <!-- Banner Evidente Condivisione Sito / App -->
+      <div class="bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg shadow-md shadow-emerald-600/20 shrink-0">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+              {{ t('share_app_banner_title') }}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
+              {{ t('share_app_sub') }}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          @click="openAppShareModal(currentLangCode)"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl text-sm shadow-md shadow-emerald-600/25 transition active:scale-95 cursor-pointer shrink-0"
+        >
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>{{ t('share_app_btn') }}</span>
+        </button>
+      </div>
 
       <!-- Filtro Categorie con scorrimento automatico elegante -->
       <CategoryFilter
