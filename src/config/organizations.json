@@ -1,11 +1,11 @@
 [
   {
     "id": "org_caritas",
-    "name": "Caritas Como"
+    "name": "Fondazione Caritas"
   },
   {
     "id": "org_incroci",
-    "name": "Incroci ODV e Caritas"
+    "name": "Incroci ODV e Fondazione Caritas"
   },
   {
     "id": "org_ozanam",
@@ -45,7 +45,7 @@
   },
   {
     "id": "org_caritas_somaschi",
-    "name": "Fondazione Caritas e Somaschi"
+    "name": "Fondazione Caritas e Fondazione Somaschi"
   },
   {
     "id": "org_coordinamento",
