@@ -271,29 +271,33 @@
         <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_contact') }}</span>
       </button>
 
-      <!-- Tasto GPS / Direzioni -->
-      <a
-        :data-tour="isFirstCard ? 'first-card-gps' : null"
-        :href="getNavigationUrl(service.address)"
-        target="_blank"
-        rel="noopener noreferrer"
-        :title="t('btn_directions')"
-        class="w-full h-full bg-brand-600 hover:bg-brand-700 text-white sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 shadow-md shadow-brand-500/30 hover:shadow-lg"
+      <!-- Tasti GPS + Condividi -->
+      <div
+        :data-tour="isFirstCard ? 'first-card-gps-share' : null"
+        class="col-span-2 grid grid-cols-2 gap-2 sm:gap-3"
       >
-        <i class="fa-solid fa-diamond-turn-right text-xl sm:text-lg shrink-0"></i>
-        <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_directions') }}</span>
-      </a>
+        <!-- Tasto GPS / Direzioni -->
+        <a
+          :href="getNavigationUrl(service.address)"
+          target="_blank"
+          rel="noopener noreferrer"
+          :title="t('btn_directions')"
+          class="w-full h-full bg-brand-600 hover:bg-brand-700 text-white sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 shadow-md shadow-brand-500/30 hover:shadow-lg"
+        >
+          <i class="fa-solid fa-diamond-turn-right text-xl sm:text-lg shrink-0"></i>
+          <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_directions') }}</span>
+        </a>
 
-      <!-- Tasto Condividi -->
-      <button
-        :data-tour="isFirstCard ? 'first-card-share' : null"
-        @click="$emit('open-share', service)"
-        :title="t('btn_share')"
-        class="w-full h-full bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
-      >
-        <i class="fa-solid fa-share-nodes text-xl sm:text-lg sm:text-brand-600 shrink-0"></i>
-        <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_share') }}</span>
-      </button>
+        <!-- Tasto Condividi -->
+        <button
+          @click="$emit('open-share', service)"
+          :title="t('btn_share')"
+          class="w-full h-full bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
+        >
+          <i class="fa-solid fa-share-nodes text-xl sm:text-lg sm:text-brand-600 shrink-0"></i>
+          <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_share') }}</span>
+        </button>
+      </div>
     </div>
   </div>
 </template>

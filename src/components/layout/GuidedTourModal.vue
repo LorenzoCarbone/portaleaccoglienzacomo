@@ -11,13 +11,13 @@
       <!-- Spotlight luminoso sull'elemento reale della pagina -->
       <div
         v-if="spotlightRect"
-        class="fixed rounded-2xl ring-4 ring-emerald-400 transition-all duration-300 ease-out pointer-events-none"
+        class="fixed rounded-2xl ring-4 ring-emerald-400 pointer-events-none"
         :style="spotlightStyle"
       ></div>
 
       <!-- Card Guida posizionata vicino all'elemento evidenziato -->
       <div
-        class="fixed inset-x-3 sm:inset-x-auto sm:w-[400px] z-[75] transition-all duration-300 ease-out"
+        class="fixed inset-x-3 sm:inset-x-auto sm:w-[400px] z-[75] transition-all duration-200 ease-out"
         :style="tooltipPositionStyle"
       >
         <div
@@ -131,7 +131,8 @@ const emit = defineEmits(['close', 'prepare-services'])
 
 const currentStep = ref(0)
 const spotlightRect = ref(null)
-let updateTimer = null
+let rafId = null
+let trackEndTime = 0
 
 const steps = [
   {
@@ -153,49 +154,31 @@ const steps = [
     tipKey: 'tour_step2_tip1'
   },
   {
-    selector: '[data-tour="category-filter"]',
-    fixed: false,
-    icon: 'fa-solid fa-filter',
-    badgeClass: 'bg-indigo-600',
-    titleKey: 'tour_step3_title',
-    descKey: 'tour_step3_desc',
-    tipKey: 'tour_step3_tip1'
-  },
-  {
     selector: '[data-tour="first-card-info"]',
     fixed: false,
     icon: 'fa-regular fa-clock',
     badgeClass: 'bg-teal-600',
-    titleKey: 'tour_step4_title',
-    descKey: 'tour_step4_desc',
-    tipKey: 'tour_step4_tip1'
+    titleKey: 'tour_step3_title',
+    descKey: 'tour_step3_desc',
+    tipKey: 'tour_step3_tip1'
   },
   {
     selector: '[data-tour="first-card-contact"]',
     fixed: false,
     icon: 'fa-solid fa-address-book',
     badgeClass: 'bg-emerald-600',
-    titleKey: 'tour_step5_title',
-    descKey: 'tour_step5_desc',
-    tipKey: 'tour_step5_tip1'
+    titleKey: 'tour_step4_title',
+    descKey: 'tour_step4_desc',
+    tipKey: 'tour_step4_tip1'
   },
   {
-    selector: '[data-tour="first-card-gps"]',
+    selector: '[data-tour="first-card-gps-share"]',
     fixed: false,
     icon: 'fa-solid fa-diamond-turn-right',
     badgeClass: 'bg-brand-600',
-    titleKey: 'tour_step6_title',
-    descKey: 'tour_step6_desc',
-    tipKey: 'tour_step6_tip1'
-  },
-  {
-    selector: '[data-tour="first-card-share"]',
-    fixed: false,
-    icon: 'fa-solid fa-share-nodes',
-    badgeClass: 'bg-emerald-600',
-    titleKey: 'tour_step7_title',
-    descKey: 'tour_step7_desc',
-    tipKey: 'tour_step7_tip1'
+    titleKey: 'tour_step5_title',
+    descKey: 'tour_step5_desc',
+    tipKey: 'tour_step5_tip1'
   },
   {
     selector: '[data-tour="bottom-nav"]',
@@ -203,9 +186,9 @@ const steps = [
     fixed: true,
     icon: 'fa-solid fa-compass',
     badgeClass: 'bg-amber-500',
-    titleKey: 'tour_step8_title',
-    descKey: 'tour_step8_desc',
-    tipKey: 'tour_step8_tip1'
+    titleKey: 'tour_step6_title',
+    descKey: 'tour_step6_desc',
+    tipKey: 'tour_step6_tip1'
   }
 ]
 
@@ -256,6 +239,20 @@ const measureSpotlight = () => {
   }
 }
 
+const startTracking = (durationMs = 750) => {
+  if (rafId) cancelAnimationFrame(rafId)
+  trackEndTime = performance.now() + durationMs
+  const tick = (now) => {
+    measureSpotlight()
+    if (now < trackEndTime && props.isOpen) {
+      rafId = requestAnimationFrame(tick)
+    } else {
+      rafId = null
+    }
+  }
+  rafId = requestAnimationFrame(tick)
+}
+
 const focusCurrentStep = async () => {
   if (!props.isOpen) return
   emit('prepare-services')
@@ -266,14 +263,18 @@ const focusCurrentStep = async () => {
     spotlightRect.value = null
     return
   }
+
   if (!step.fixed) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const r = el.getBoundingClientRect()
+    // Posiziona l'elemento nel terzo superiore/centrale dello schermo, lontano da header e bottom bar
+    const desiredTop = Math.max(96, Math.min(window.innerHeight * 0.28, window.innerHeight - 360))
+    const targetScrollY = Math.max(0, window.scrollY + r.top - desiredTop)
+    window.scrollTo({ top: targetScrollY, behavior: 'smooth' })
   } else if (step.selector === '[data-tour="lang-btn"]') {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-  clearTimeout(updateTimer)
-  measureSpotlight()
-  updateTimer = setTimeout(measureSpotlight, 320)
+
+  startTracking(750)
 }
 
 const spotlightStyle = computed(() => {
@@ -312,12 +313,11 @@ const tooltipPositionStyle = computed(() => {
   const spaceBelow = vh - r.bottom
   const spaceAbove = r.top
 
-  if (spaceBelow >= 235) {
+  if (spaceBelow >= 230) {
     style.top = `${r.bottom + 14}px`
-  } else if (spaceAbove >= 235) {
+  } else if (spaceAbove >= 230) {
     style.bottom = `${vh - r.top + 14}px`
   } else {
-    // Se l'elemento evidenziato è molto alto, ancora la card in basso o in alto dove c'è più respiro
     if (spaceAbove > spaceBelow) {
       style.top = '12px'
     } else {
@@ -339,7 +339,8 @@ watch(() => props.isOpen, (open) => {
     focusCurrentStep()
   } else {
     spotlightRect.value = null
-    clearTimeout(updateTimer)
+    if (rafId) cancelAnimationFrame(rafId)
+    rafId = null
     window.removeEventListener('resize', handleViewportChange)
     window.removeEventListener('scroll', handleViewportChange)
   }
@@ -350,7 +351,7 @@ watch(currentStep, () => {
 })
 
 onUnmounted(() => {
-  clearTimeout(updateTimer)
+  if (rafId) cancelAnimationFrame(rafId)
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', handleViewportChange)
     window.removeEventListener('scroll', handleViewportChange)
