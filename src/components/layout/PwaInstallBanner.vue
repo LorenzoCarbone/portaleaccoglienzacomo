@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="showBanner && !isInstalled"
-    class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-50 bg-brand-900 text-white p-4 rounded-2xl border border-brand-700/80 flex items-center justify-between gap-3 shadow-2xl animate-fadeIn"
+    class="fixed bottom-[4.75rem] md:bottom-4 left-3 right-3 sm:left-auto sm:right-6 sm:w-96 z-40 bg-brand-900 text-white p-3.5 sm:p-4 rounded-2xl border border-brand-700/80 flex items-center justify-between gap-3 shadow-2xl animate-fadeIn"
   >
     <div
       class="flex items-center gap-3 cursor-pointer min-w-0"

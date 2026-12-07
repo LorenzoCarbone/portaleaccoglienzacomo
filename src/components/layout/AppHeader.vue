@@ -1,6 +1,6 @@
 <template>
-  <header class="bg-brand-900 text-white shadow-lg sticky top-0 z-50">
-    <div class="max-w-[1600px] w-full mx-auto px-2.5 sm:px-4 lg:px-8 py-2 sm:py-3 flex items-center justify-between gap-2 border-b border-brand-700/50">
+  <header class="bg-brand-900 text-white shadow-lg sticky top-0 z-50 rounded-b-2xl md:rounded-b-3xl">
+    <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-4 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 md:border-b md:border-brand-700/50">
       <!-- Logo e Titolo Proporzionato -->
       <div class="flex items-center gap-2 sm:gap-3 min-w-0" :class="{'space-x-reverse': isRTL}">
         <div class="w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 flex items-center justify-center font-bold text-base xs:text-lg sm:text-xl backdrop-blur-sm text-emerald-300 shrink-0 shadow-inner border border-white/10">
@@ -24,10 +24,10 @@
           <button
             v-if="hasDownloaded"
             @click="$emit('download-click')"
-            class="flex items-center gap-1.5 px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold transition active:scale-95 border cursor-pointer bg-brand-800/90 hover:bg-brand-700 text-emerald-300 border-brand-700 shadow-inner shrink-0"
+            class="flex items-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl text-xs font-semibold transition active:scale-95 border cursor-pointer bg-brand-800/90 hover:bg-brand-700 text-emerald-300 border-brand-700 shadow-inner shrink-0"
             :title="isMobileDevice ? 'L\'applicazione è già presente sullo smartphone' : 'L\'applicazione è già installata su questo computer'"
           >
-            <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
             <span class="hidden sm:inline">{{ t('app_btn_installed') }}</span>
             <span class="sm:hidden">App</span>
           </button>
@@ -36,31 +36,42 @@
           <button
             v-else
             @click="$emit('download-click')"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition active:scale-95 border cursor-pointer bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-400 shadow-md shadow-emerald-900/30 shrink-0"
+            class="flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95 border cursor-pointer bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-400 shadow-md shadow-emerald-900/30 shrink-0"
             :title="isMobileDevice ? 'Scarica subito l\'app sul tuo telefono' : 'Installa l\'applicazione sul tuo computer'"
           >
-            <i class="fa-solid fa-download text-xs"></i>
+            <i class="fa-solid fa-download text-xs sm:text-sm"></i>
             <span>{{ isMobileDevice ? t('app_btn_download') : t('app_btn_install_pc') }}</span>
           </button>
         </template>
 
+        <!-- Tasto Guida / Tour -->
+        <button
+          type="button"
+          @click="$emit('open-tour')"
+          class="flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 bg-brand-800 hover:bg-brand-700 rounded-xl text-brand-100 transition shadow-inner border border-brand-700 shrink-0 cursor-pointer active:scale-95"
+          :title="t('tour_btn_label')"
+        >
+          <i class="fa-solid fa-circle-question text-sm text-emerald-300"></i>
+          <span class="hidden lg:inline text-xs font-semibold">{{ t('tour_btn_label') }}</span>
+        </button>
+
         <!-- Tasto Area Operatori -->
         <button
           @click="$emit('open-admin')"
-          class="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 bg-brand-800 hover:bg-brand-700 rounded-lg sm:rounded-xl text-brand-100 transition shadow-inner border border-brand-700 shrink-0"
+          class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-brand-800 hover:bg-brand-700 rounded-xl text-brand-100 transition shadow-inner border border-brand-700 shrink-0"
           :class="{'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-500 shadow-md shadow-emerald-500/20': user}"
           :title="user ? 'Area Operatori (Accesso Effettuato)' : 'Accesso Area Operatori'"
         >
-          <i class="fa-solid text-xs sm:text-sm transition-transform active:scale-95" :class="user ? 'fa-user-shield' : 'fa-lock'"></i>
+          <i class="fa-solid text-sm transition-transform active:scale-95" :class="user ? 'fa-user-shield' : 'fa-lock'"></i>
         </button>
 
         <!-- Selettore Lingua -->
         <div class="relative shrink-0">
           <button
             @click="showLangMenu = !showLangMenu"
-            class="flex items-center gap-1 sm:gap-1.5 bg-brand-800 hover:bg-brand-700 px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition shadow-inner border border-brand-700"
+            class="flex items-center gap-1.5 h-9 sm:h-10 bg-brand-800 hover:bg-brand-700 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-medium transition shadow-inner border border-brand-700 cursor-pointer"
           >
-            <span class="text-base sm:text-lg flag-emoji">{{ currentLang.flag }}</span>
+            <span class="text-lg flag-emoji">{{ currentLang.flag }}</span>
             <span class="hidden md:inline">{{ currentLang.name }}</span>
             <i class="fa-solid fa-chevron-down text-[10px] sm:text-xs ml-0.5 opacity-75 transition-transform duration-200" :class="{'rotate-180': showLangMenu}"></i>
           </button>
@@ -88,8 +99,8 @@
       </div>
     </div>
 
-    <!-- Tab navigation -->
-    <div class="bg-brand-900/90 w-full rounded-b-2xl sm:rounded-b-3xl">
+    <!-- Tab navigation (solo desktop/tablet: su mobile sta nella barra fissa in basso) -->
+    <div class="hidden md:block bg-brand-900/90 w-full rounded-b-3xl">
       <div class="max-w-[1600px] w-full mx-auto flex px-2 sm:px-4 lg:px-8 pt-2 gap-1 overflow-x-auto no-scrollbar">
         <button
           @click="$emit('update:activeTab', 'services')"
@@ -160,7 +171,7 @@ const props = defineProps({
   t: Function
 })
 
-const emit = defineEmits(['open-admin', 'open-app-modal', 'download-click', 'select-language', 'update:activeTab'])
+const emit = defineEmits(['open-admin', 'open-app-modal', 'download-click', 'select-language', 'update:activeTab', 'open-tour'])
 
 const showLangMenu = ref(false)
 

@@ -1,5 +1,5 @@
 <template>
-  <div :dir="isRTL ? 'rtl' : 'ltr'" class="pb-24 w-full bg-slate-50 text-slate-800 min-h-screen">
+  <div :dir="isRTL ? 'rtl' : 'ltr'" class="pb-28 md:pb-24 w-full bg-slate-50 text-slate-800 min-h-screen">
     <!-- Header Globale -->
     <AppHeader
       :user="user"
@@ -14,6 +14,7 @@
       :is-mobile-device="isMobileDevice"
       :t="t"
       @open-admin="openAdminModal = true"
+      @open-tour="showTourModal = true"
       @open-app-modal="handleDownloadClick"
       @download-click="handleDownloadClick"
       @select-language="selectLanguage"
@@ -31,17 +32,17 @@
         @select-suggestion="searchQuery = $event"
       />
 
-      <!-- Banner Evidente Condivisione Sito / App -->
-      <div class="bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
-        <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg shadow-md shadow-emerald-600/20 shrink-0">
+      <!-- Banner Compatto & Evidente Condivisione Sito / App -->
+      <div class="bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200/90 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-sm flex items-center justify-between gap-2.5 sm:gap-4">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm sm:text-base shadow-sm shadow-emerald-600/20 shrink-0">
             <i class="fa-solid fa-share-nodes"></i>
           </div>
           <div class="min-w-0">
-            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+            <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-tight">
               {{ t('share_app_banner_title') }}
             </h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
+            <p class="hidden md:block text-xs text-slate-500 truncate mt-0.5">
               {{ t('share_app_sub') }}
             </p>
           </div>
@@ -49,9 +50,9 @@
         <button
           type="button"
           @click="openAppShareModal(currentLangCode)"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl text-sm shadow-md shadow-emerald-600/25 transition active:scale-95 cursor-pointer shrink-0"
+          class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-sm shadow-emerald-600/25 transition active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
         >
-          <i class="fa-solid fa-paper-plane"></i>
+          <i class="fa-solid fa-paper-plane text-[11px] sm:text-xs"></i>
           <span>{{ t('share_app_btn') }}</span>
         </button>
       </div>
@@ -290,6 +291,23 @@
       :languages="languages"
       @select="handleInitialLanguageSelect"
     />
+
+    <!-- Tour Guidato Interattivo -->
+    <GuidedTourModal
+      :is-open="showTourModal"
+      :is-r-t-l="isRTL"
+      :t="t"
+      @close="closeTourModal"
+    />
+
+    <!-- Barra di Navigazione Fissa in Basso (Solo Mobile) -->
+    <MobileBottomNav
+      :active-tab="activeTab"
+      :has-unread-news="hasUnreadNews"
+      :user="user"
+      :t="t"
+      @update:active-tab="handleTabChange"
+    />
   </div>
 </template>
 
@@ -325,6 +343,8 @@ import InstallAppModal from './components/layout/InstallAppModal.vue'
 import PwaInstallBanner from './components/layout/PwaInstallBanner.vue'
 import EmergencyAlertModal from './components/news/EmergencyAlertModal.vue'
 import LanguageWelcomeModal from './components/layout/LanguageWelcomeModal.vue'
+import GuidedTourModal from './components/layout/GuidedTourModal.vue'
+import MobileBottomNav from './components/layout/MobileBottomNav.vue'
 
 // 1. i18n
 const {
@@ -343,9 +363,19 @@ const {
 } = useI18n()
 
 const showLanguageWelcome = ref(!hasSavedLanguage.value)
+const showTourModal = ref(hasSavedLanguage.value && !localStorage.getItem('vicini_tour_done'))
+
 const handleInitialLanguageSelect = (code) => {
   selectLanguage(code)
   showLanguageWelcome.value = false
+  if (!localStorage.getItem('vicini_tour_done')) {
+    showTourModal.value = true
+  }
+}
+
+const closeTourModal = () => {
+  showTourModal.value = false
+  localStorage.setItem('vicini_tour_done', 'true')
 }
 
 // 2. Auth
@@ -502,7 +532,7 @@ const openAppModal = ref(false)
 const dismissedEmergencyIds = ref(new Set())
 
 const activeEmergencyNews = computed(() => {
-  if (showLanguageWelcome.value) return null
+  if (showLanguageWelcome.value || showTourModal.value) return null
   if (activeTab.value === 'news' || activeTab.value === 'admin_dashboard') return null
   if (!Array.isArray(globalNews.value) || globalNews.value.length === 0) return null
   return globalNews.value.find(n => n.type === 'emergency' && !dismissedEmergencyIds.value.has(n.id)) || null
