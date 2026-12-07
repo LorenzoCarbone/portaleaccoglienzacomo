@@ -25,6 +25,7 @@
     <main v-if="activeTab === 'services'" class="max-w-[1600px] w-full mx-auto px-2 sm:px-4 lg:px-8 py-4 sm:py-6 space-y-6 animate-fadeIn">
       <!-- Search & Banner -->
       <SearchBar
+        data-tour="search-area"
         v-model="searchQuery"
         :suggestions="searchSuggestions"
         :is-r-t-l="isRTL"
@@ -33,7 +34,7 @@
       />
 
       <!-- Banner Compatto & Evidente Condivisione Sito / App -->
-      <div class="bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200/90 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-sm flex items-center justify-between gap-2.5 sm:gap-4">
+      <div data-tour="share-banner" class="bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200/90 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-sm flex items-center justify-between gap-2.5 sm:gap-4">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm sm:text-base shadow-sm shadow-emerald-600/20 shrink-0">
             <i class="fa-solid fa-share-nodes"></i>
@@ -95,8 +96,9 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           <ServiceCard
-            v-for="service in filteredServices"
+            v-for="(service, idx) in filteredServices"
             :key="service.id"
+            :data-tour="idx === 0 ? 'first-card' : null"
             :service="service"
             :is-hours-expanded="isHoursExpanded(service.id)"
             :is-highlighted="highlightedServiceId === service.id"
@@ -297,6 +299,7 @@
       :is-open="showTourModal"
       :is-r-t-l="isRTL"
       :t="t"
+      @prepare-services="activeTab = 'services'; selectedCategory = 'all'; searchQuery = ''"
       @close="closeTourModal"
     />
 

@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vicini di Strada Como — Presentazione App & Mappa Servizi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+  <style>
+    :root {
+      --brand-50: #f0fdf7;
+      --brand-100: #d9fbe8;
+      --brand-200: #b3f4d1;
+      --brand-300: #7fe8b5;
+      --brand-400: #4cd596;
+      --brand-500: #26b879;
+      --brand-600: #1a9560;
+      --brand-700: #16764d;
+      --brand-800: #145e3f;
+      --brand-900: #124d35;
+      --brand-950: #0a2e20;
+      --warm-50: #fdf8f6;
+      --warm-500: #f97316;
+      --warm-600: #ea580c;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --slide-w: 114mm;
+      --slide-h: 203mm;
+    }
+
+    @page {
+      size: 114mm 203mm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--slate-800);
+      background: #0f172a;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen preview presentation wrapper */
+    .deck-toolbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 8px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .deck-toolbar button {
+      background: var(--brand-500);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .deck-toolbar button:hover {
+      background: var(--brand-600);
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 12px 48px;
+    }
+
+    .slide {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background: var(--slate-50);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .deck {
+        display: block;
+        padding: 0;
+        gap: 0;
+      }
+      .slide {
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        margin: 0;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* Common editorial typography & chrome */
+    .slide-pad {
+      padding: 22px 22px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar-accent {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-600) 55%, var(--brand-400) 100%);
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-700);
+      background: var(--brand-100);
+      border: 1px solid var(--brand-200);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+
+    .slide-lead {
+      font-size: 12px;
+      color: var(--slate-600);
+      line-height: 1.48;
+      margin-bottom: 14px;
+    }
+
+    .slide-footer {
+      padding: 10px 22px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--slate-200);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-400);
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .slide-footer .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--brand-800);
+      font-weight: 700;
+    }
+    .slide-footer .page-pill {
+      background: var(--slate-100);
+      color: var(--slate-600);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Decorative backgrounds */
+    .bg-blob-tr {
+      position: absolute;
+      top: -55px;
+      right: -55px;
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(38,184,121,0.12) 0%, rgba(38,184,121,0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-blob-bl {
+      position: absolute;
+      bottom: 30px;
+      left: -65px;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(18,77,53,0.08) 0%, rgba(18,77,53,0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* SLIDE 1: COVER */
+    .slide-cover {
+      background: linear-gradient(155deg, #1d7f57 0%, #145e3f 42%, #0e3a27 100%);
+      color: #ffffff;
+    }
+    .cover-glow-1 {
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127, 232, 181, 0.25) 0%, rgba(20, 94, 63, 0) 70%);
+      pointer-events: none;
+    }
+    .cover-glow-2 {
+      position: absolute;
+      bottom: -90px;
+      left: -70px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(38, 184, 121, 0.22) 0%, rgba(14, 58, 39, 0) 70%);
+      pointer-events: none;
+    }
+    .cover-grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.07;
+      background-image:
+        linear-gradient(to right, #ffffff 1px, transparent 1px),
+        linear-gradient(to bottom, #ffffff 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .cover-top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-200);
+      width: fit-content;
+    }
+    .cover-logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 36px rgba(5, 31, 20, 0.35);
+      margin: 26px 0 18px;
+    }
+    .cover-brand-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-300);
+      margin-bottom: 8px;
+    }
+    .cover-headline {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .cover-sub {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(240, 253, 247, 0.88);
+      font-weight: 400;
+      max-width: 92%;
+    }
+    .cover-divider {
+      width: 48px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--brand-400);
+      margin: 20px 0;
+    }
+    .cover-stats-card {
+      margin-top: auto;
+      background: rgba(10, 46, 32, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .cover-stat-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--brand-300);
+      line-height: 1.1;
+    }
+    .cover-stat-lbl {
+      font-size: 9.5px;
+      color: rgba(255,255,255,0.8);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .cover-bottom-note {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: rgba(217, 251, 232, 0.72);
+      font-weight: 600;
+    }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .card-emerald {
+      background: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      border-radius: 18px;
+      padding: 13px 14px;
+    }
+
+    .vs-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .compare-box {
+      border-radius: 18px;
+      padding: 13px 14px;
+      border: 1px solid;
+    }
+    .compare-before {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+    .compare-after {
+      background: var(--brand-50);
+      border-color: var(--brand-200);
+    }
+    .compare-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.2px;
+      color: var(--slate-700);
+    }
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.38;
+    }
+
+    .quote-banner {
+      margin-top: auto;
+      background: linear-gradient(135deg, var(--brand-900), var(--brand-800));
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border-left: 5px solid var(--brand-400);
+      font-size: 11.5px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .quote-banner strong {
+      color: var(--brand-300);
+      font-weight: 700;
+    }
+
+    /* SLIDE 3: 4 PILLARS */
+    .pillar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+    }
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .pillar-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 2px;
+    }
+    .pillar-desc {
+      font-size: 11px;
+      color: var(--slate-600);
+      line-height: 1.4;
+    }
+
+    /* SLIDE 4: TARGET AUDIENCES */
+    .persona-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .persona-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .persona-stripe {
+      height: 4px;
+      width: 100%;
+    }
+    .persona-body {
+      padding: 12px 14px;
+    }
+    .persona-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .persona-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .persona-role {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.15;
+    }
+    .persona-sub {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .persona-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .mini-chip {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+
+    /* SLIDE 5: MOCKUP PHONE SHELL */
+    .phone-frame {
+      background: #ffffff;
+      border: 2px solid var(--slate-200);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+      margin-bottom: 10px;
+    }
+    .mock-header {
+      background: var(--brand-900);
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mock-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mock-header-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-300);
+      font-size: 12px;
+    }
+    .mock-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mock-hbtn {
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: var(--brand-800);
+      border: 1px solid var(--brand-700);
+      font-size: 9.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #fff;
+    }
+    .mock-hbtn-green {
+      background: var(--brand-500);
+      border-color: var(--brand-400);
+    }
+    .mock-hero {
+      background: linear-gradient(135deg, var(--brand-700), var(--brand-900));
+      margin: 10px;
+      border-radius: 16px;
+      padding: 12px;
+      color: #fff;
+    }
+    .mock-search {
+      background: rgba(255,255,255,0.96);
+      color: var(--slate-500);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .mock-tags {
+      display: flex;
+      gap: 5px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .mock-tag {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 0 10px 11px;
+    }
+    .cat-pill {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 7px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .cat-pill.active {
+      background: var(--brand-600);
+      border-color: var(--brand-600);
+      color: #ffffff;
+    }
+    .cat-pill .emo { font-size: 15px; line-height: 1.1; }
+    .cat-pill .lbl { font-size: 8.5px; font-weight: 700; line-height: 1.15; }
+
+    /* SLIDE 6: SERVICE CARD MOCKUP */
+    .sc-mock {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      margin-bottom: 10px;
+    }
+    .sc-banner {
+      height: 82px;
+      background: linear-gradient(135deg, #1e293b 0%, #145e3f 100%);
+      position: relative;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .sc-badges-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sc-cat-badge {
+      background: rgba(255,255,255,0.92);
+      color: var(--slate-800);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sc-status-badge {
+      background: #10b981;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sc-body {
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sc-addr {
+      background: rgba(240, 253, 247, 0.85);
+      border: 1px solid var(--brand-100);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--brand-900);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sc-access {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .sc-hours {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 10px;
+    }
+    .sc-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      border-top: 1px solid var(--slate-100);
+      padding-top: 8px;
+    }
+    .sc-btn {
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    /* SLIDE 7: LANGUAGES */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+    .lang-tile {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 7px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate-800);
+    }
+    .lang-tile .rtl-tag {
+      font-size: 8px;
+      background: var(--brand-100);
+      color: var(--brand-800);
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-left: auto;
+      font-weight: 800;
+    }
+    .wa-card {
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      border-radius: 18px;
+      padding: 12px 13px;
+    }
+    .wa-bubble {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 10px;
+      color: var(--slate-700);
+      border: 1px solid #dcfce7;
+      margin-top: 8px;
+      line-height: 1.42;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    /* SLIDE 8: NEWS & EMERGENCY */
+    .news-hero-mini {
+      background: linear-gradient(90deg, #f59e0b 0%, var(--warm-600) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+    }
+    .alert-card-mini {
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(220,38,38,0.06);
+    }
+    .em-box {
+      background: #dc2626;
+      color: #fff;
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+    .em-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .em-num-card {
+      background: #ffffff;
+      border: 1.5px solid #fca5a5;
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .em-num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .bottom-nav-mock {
+      margin-top: auto;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 7px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .bn-item {
+      border-radius: 10px;
+      padding: 5px 4px;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* SLIDE 9: TECH & NETWORK */
+    .org-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .org-pill {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .org-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-500);
+      flex-shrink: 0;
+    }
+
+    /* SLIDE 10: CTA CLOSING */
+    .qr-card {
+      background: #ffffff;
+      color: var(--slate-900);
+      border-radius: 24px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(5, 31, 20, 0.4);
+      margin: 16px 0;
+    }
+    .qr-box {
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 12px;
+      padding: 10px;
+      background: #ffffff;
+      border: 2px solid var(--brand-100);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .url-pill {
+      display: inline-block;
+      background: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      color: var(--brand-900);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toolbar visibile solo a schermo per scaricare/stampare -->
+  <div class="deck-toolbar no-print">
+    <span>Anteprima Mobile (10 slide • 9:16)</span>
+    <button onclick="window.print()">
+      <i class="fa-solid fa-file-pdf"></i>
+      Salva / Stampa PDF
+    </button>
+  </div>
+
+  <div class="deck">
+
+    <!-- ==================== SLIDE 01: COVER ==================== -->
+    <section class="slide slide-cover">
+      <div class="cover-glow-1"></div>
+      <div class="cover-glow-2"></div>
+      <div class="cover-grid-pattern"></div>
+
+      <div class="slide-pad" style="padding: 28px 24px 24px;">
+        <div class="cover-top-badge">
+          <i class="fa-solid fa-location-dot" style="color: var(--brand-300);"></i>
+          <span>Coordinamento Vicini di Strada • Como</span>
+        </div>
+
+        <div class="cover-logo-wrap">
+          <!-- Exact SVG icon from favicon.svg -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="56" height="56">
+            <defs>
+              <linearGradient id="orbGradCover" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7fe8b5"/>
+                <stop offset="100%" stop-color="#26b879"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(96, 128) scale(0.5)">
+              <path d="M320 0a128 128 0 1 1 0 256A128 128 0 1 1 320 0z" fill="url(#orbGradCover)"/>
+              <path d="M40 64c22.1 0 40 17.9 40 40l0 40 0 80 0 40.2c0 17 6.7 33.3 18.7 45.3l51.1 51.1c8.3 8.3 21.3 9.6 31 3.1c12.9-8.6 14.7-26.9 3.7-37.8l-15.2-15.2-32-32c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l32 32 15.2 15.2c0 0 0 0 0 0l25.3 25.3c21 21 32.8 49.5 32.8 79.2l0 78.9c0 26.5-21.5 48-48 48l-66.7 0c-17 0-33.3-6.7-45.3-18.7L28.1 393.4C10.1 375.4 0 351 0 325.5L0 224l0-64 0-56C0 81.9 17.9 64 40 64zm560 0c22.1 0 40 17.9 40 40l0 56 0 64 0 101.5c0 25.5-10.1 49.9-28.1 67.9L512 493.3c-12 12-28.3 18.7-45.3 18.7L400 512c-26.5 0-48-21.5-48-48l0-78.9c0-29.7 11.8-58.2 32.8-79.2l25.3-25.3c0 0 0 0 0 0l15.2-15.2 32-32c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-32 32-15.2 15.2c-11 11-9.2 29.2 3.7 37.8c9.7 6.5 22.7 5.2 31-3.1l51.1-51.1c12-12 18.7-28.3 18.7-45.3l0-40.2 0-80 0-40c0-22.1 17.9-40 40-40z" fill="#ffffff"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cover-brand-name">Vicini di Strada • Como</div>
+        <h1 class="cover-headline">Mappa<br>dell'Accoglienza</h1>
+        <p class="cover-sub">
+          Il portale web e app interattiva nata dal Coordinamento Vicini di Strada per orientare ai servizi di prima necessità e contrastare la grave marginalità sul territorio comasco.
+        </p>
+
+        <div class="cover-divider"></div>
+
+        <div style="font-size: 11.5px; color: rgba(240,253,247,0.85); line-height: 1.5;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <i class="fa-solid fa-circle-check" style="color:var(--brand-300);"></i>
+            <span>Un luogo unico, continuo e sempre aggiornato</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <i class="fa-solid fa-circle-check" style="color:var(--brand-300);"></i>
+            <span>Intuitivo da usare per strada, gratis e senza registrazione</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-circle-check" style="color:var(--brand-300);"></i>
+            <span>Consultabile anche offline e condivisibile in 12 lingue</span>
+          </div>
+        </div>
+
+        <div class="cover-stats-card">
+          <div>
+            <div class="cover-stat-val">9</div>
+            <div class="cover-stat-lbl">Categorie Servizi</div>
+          </div>
+          <div style="border-left: 1px solid rgba(255,255,255,0.14); border-right: 1px solid rgba(255,255,255,0.14);">
+            <div class="cover-stat-val">12</div>
+            <div class="cover-stat-lbl">Lingue (+ RTL)</div>
+          </div>
+          <div>
+            <div class="cover-stat-val">H24</div>
+            <div class="cover-stat-lbl">Avvisi &amp; Offline</div>
+          </div>
+        </div>
+
+        <div class="cover-bottom-note">
+          <span>Presentazione del Progetto</span>
+          <span>01 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: ORIGINE & PERCHE ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+      <div class="bg-blob-tr"></div>
+      <div class="bg-blob-bl"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-seedling"></i> 01 • L'Origine del Progetto</div>
+        <h2 class="slide-title">Come e perché è nata<br>la Mappa dei Servizi</h2>
+        <p class="slide-lead">
+          Il progetto nasce all'interno del <strong>Coordinamento Vicini di Strada</strong> di Como da un'esigenza concreta emersa nel lavoro quotidiano accanto alle persone senza dimora e in grave difficoltà.
+        </p>
+
+        <div class="vs-compare">
+          <div class="compare-box compare-before">
+            <div class="compare-head" style="color: #c2410c;">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>La difficoltà iniziale sul territorio</span>
+            </div>
+            <ul class="compare-list">
+              <li><i class="fa-solid fa-xmark" style="color:#ea580c; margin-top:3px;"></i><span>Informazioni frammentate tra enti, volantini cartacei e passaparola.</span></li>
+              <li><i class="fa-solid fa-xmark" style="color:#ea580c; margin-top:3px;"></i><span>Orari stagionali, chiusure festive o trasferimenti difficili da comunicare subito.</span></li>
+              <li><i class="fa-solid fa-xmark" style="color:#ea580c; margin-top:3px;"></i><span>Barriere linguistiche che rendono complesso spiegare dove e come accedere.</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-box compare-after">
+            <div class="compare-head" style="color: var(--brand-800);">
+              <i class="fa-solid fa-compass"></i>
+              <span>La scelta condivisa dal Coordinamento</span>
+            </div>
+            <ul class="compare-list">
+              <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Un luogo unico di informazione continua:</strong> tutta la rete cittadina raccolta in un solo strumento.</span></li>
+              <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Aggiornamento diretto e in tempo reale:</strong> gli enti possono segnalare variazioni all'istante.</span></li>
+              <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Design accessibile e multilingua:</strong> pensato prima di tutto per lo smartphone.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote-banner">
+          «Non una semplice lista statica, ma una <strong>bussola viva</strong> costruita insieme alle associazioni di Como per trasformare la mappa della città in un ponte rapido verso l'accoglienza.»
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">02 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: SCOPO & UTILITA ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+      <div class="bg-blob-tr"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-bullseye"></i> 02 • Scopo e Utilità</div>
+        <h2 class="slide-title">Orientare subito,<br>evitare viaggi a vuoto</h2>
+        <p class="slide-lead">
+          Ogni dettaglio dell'app è progettato per rispondere a bisogni urgenti con chiarezza, riducendo l'incertezza e rafforzando il lavoro di rete.
+        </p>
+
+        <div class="pillar-stack">
+          <div class="pillar-card">
+            <div class="pillar-icon" style="background: var(--brand-100); color: var(--brand-700);">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <div>
+              <div class="pillar-title">Informazione continua e affidabile</div>
+              <div class="pillar-desc">Ogni servizio mostra lo stato in tempo reale (Regolare, Variazione o Sospeso) ed eventuali orari temporanei per festività o maltempo.</div>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon" style="background: #eff6ff; color: #1d4ed8;">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <div>
+              <div class="pillar-title">Accesso chiaro e percorso guidato</div>
+              <div class="pillar-desc">Indica subito se l'ingresso è libero, su appuntamento, con tessera o tramite <strong>Porta Aperta</strong> (con collegamento diretto alla scheda).</div>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon" style="background: #fff7ed; color: var(--warm-600);">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <div class="pillar-title">Pronta per emergenze e Piano Inverno</div>
+              <div class="pillar-desc">Diffonde avvisi prioritari (es. Emergenza Freddo, posti letto esauriti) con notifiche push e accesso immediato a 112 e 118.</div>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon" style="background: #ecfdf5; color: #047857;">
+              <i class="fa-solid fa-share-nodes"></i>
+            </div>
+            <div>
+              <div class="pillar-title">Passaparola digitale senza errori</div>
+              <div class="pillar-desc">Chiunque può inviare indirizzo, orari, accesso e link GPS su WhatsApp o Telegram già tradotti nella lingua di chi riceve.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">03 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: A CHI E RIVOLTO ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+      <div class="bg-blob-bl"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-users"></i> 03 • A Chi è Rivolto</div>
+        <h2 class="slide-title">Un unico strumento,<br>tre sguardi complementari</h2>
+        <p class="slide-lead">
+          L'interfaccia unisce semplicità per l'utente finale e strumenti operativi per chi lavora sul territorio.
+        </p>
+
+        <div class="persona-stack">
+          <div class="persona-card">
+            <div class="persona-stripe" style="background: var(--brand-500);"></div>
+            <div class="persona-body">
+              <div class="persona-top">
+                <div class="persona-badge" style="background: var(--brand-100); color: var(--brand-800);">
+                  <i class="fa-solid fa-person-walking"></i>
+                </div>
+                <div>
+                  <div class="persona-sub" style="color: var(--brand-700);">Destinatari primari</div>
+                  <div class="persona-role">Persone in difficoltà, senza dimora e migranti</div>
+                </div>
+              </div>
+              <p style="font-size: 11px; color: var(--slate-600); line-height: 1.4;">
+                Trovano subito mense, docce, dormitori, medici e sportelli in autonomia, leggendo nella propria lingua e avviando il navigatore GPS in un tocco.
+              </p>
+              <div class="persona-points">
+                <span class="mini-chip">12 lingue + RTL</span>
+                <span class="mini-chip">Zero registrazione</span>
+                <span class="mini-chip">Funziona offline</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="persona-card">
+            <div class="persona-stripe" style="background: var(--warm-500);"></div>
+            <div class="persona-body">
+              <div class="persona-top">
+                <div class="persona-badge" style="background: #ffedd5; color: #c2410c;">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                  <div class="persona-sub" style="color: var(--warm-600);">Prossimità sul campo</div>
+                  <div class="persona-role">Volontari, Unità di Strada e Cittadini</div>
+                </div>
+              </div>
+              <p style="font-size: 11px; color: var(--slate-600); line-height: 1.4;">
+                Durante le uscite serali o gli incontri in città possono verificare cosa è aperto e inviare la scheda o l'app intera direttamente sul telefono della persona.
+              </p>
+              <div class="persona-points">
+                <span class="mini-chip">Condivisione WhatsApp</span>
+                <span class="mini-chip">Chiamata rapida</span>
+                <span class="mini-chip">Allerte live</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="persona-card">
+            <div class="persona-stripe" style="background: var(--slate-800);"></div>
+            <div class="persona-body">
+              <div class="persona-top">
+                <div class="persona-badge" style="background: var(--slate-100); color: var(--slate-800);">
+                  <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                  <div class="persona-sub" style="color: var(--slate-500);">Gestione coordinata</div>
+                  <div class="persona-role">Enti, Associazioni e Operatori</div>
+                </div>
+              </div>
+              <p style="font-size: 11px; color: var(--slate-600); line-height: 1.4;">
+                Accedono all'Area Operatori riservata per modificare orari, pubblicare avvisi urgenti e inviare notifiche push con traduzione automatica.
+              </p>
+              <div class="persona-points">
+                <span class="mini-chip">Dashboard dedicata</span>
+                <span class="mini-chip">Template rapidi</span>
+                <span class="mini-chip">Traduzione auto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">04 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: COME FUNZIONA - ESPLORA ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-magnifying-glass"></i> 04 • Come Funziona • Esplora</div>
+        <h2 class="slide-title">Ricerca smart e<br>9 categorie immediate</h2>
+        <p class="slide-lead">
+          All'apertura l'utente vede subito ciò di cui ha bisogno: una barra di ricerca intelligente con suggerimenti e i pulsanti delle 9 aree di servizio.
+        </p>
+
+        <!-- Realistic App Mockup -->
+        <div class="phone-frame">
+          <div class="mock-header">
+            <div class="mock-header-left">
+              <div class="mock-header-logo"><i class="fa-solid fa-hands-holding-circle"></i></div>
+              <div>
+                <div style="font-size: 10px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.1;">VICINI DI STRADA</div>
+                <div style="font-size: 8px; color: var(--brand-200);">Coordinamento Servizi Como</div>
+              </div>
+            </div>
+            <div class="mock-header-actions">
+              <span class="mock-hbtn mock-hbtn-green"><i class="fa-solid fa-download"></i> Scarica</span>
+              <span class="mock-hbtn"><i class="fa-solid fa-circle-question" style="color:var(--brand-300);"></i></span>
+              <span class="mock-hbtn">🇮🇹 <i class="fa-solid fa-chevron-down" style="font-size:7px;"></i></span>
+            </div>
+          </div>
+
+          <div class="mock-hero">
+            <div style="font-size: 14px; font-weight: 800; line-height: 1.15;">Mappa dell'Accoglienza</div>
+            <div style="font-size: 9.5px; color: var(--brand-100); margin-top: 2px;">Trova docce, mense, dormitori e sportelli a Como in tempo reale.</div>
+            <div class="mock-search">
+              <i class="fa-solid fa-magnifying-glass" style="color: var(--slate-400);"></i>
+              <span>Cerca per nome, servizio, via o quartiere...</span>
+            </div>
+            <div class="mock-tags">
+              <span class="mock-tag">🔍 pranzo</span>
+              <span class="mock-tag">🔍 doccia</span>
+              <span class="mock-tag">🔍 medico</span>
+              <span class="mock-tag">🔍 vestiti</span>
+            </div>
+          </div>
+
+          <div style="padding: 0 10px 6px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500);">Categorie Servizi</span>
+            <span style="font-size: 8.5px; font-weight: 700; color: var(--brand-600);">Mostra tutti</span>
+          </div>
+
+          <div class="cat-grid">
+            <div class="cat-pill active"><span class="emo">🌍</span><span class="lbl">Tutti i servizi</span></div>
+            <div class="cat-pill"><span class="emo">🍲</span><span class="lbl">Mense &amp; Cibo</span></div>
+            <div class="cat-pill"><span class="emo">🛏️</span><span class="lbl">Dormitori e housing</span></div>
+            <div class="cat-pill"><span class="emo">🩺</span><span class="lbl">Medici &amp; Salute</span></div>
+            <div class="cat-pill"><span class="emo">⚖️</span><span class="lbl">Legale &amp; Doc.</span></div>
+            <div class="cat-pill"><span class="emo">☕</span><span class="lbl">Centri Diurni</span></div>
+            <div class="cat-pill"><span class="emo">ℹ️</span><span class="lbl">Sportelli &amp; Info</span></div>
+            <div class="cat-pill"><span class="emo">🚶‍♂️</span><span class="lbl">Unità di Strada</span></div>
+            <div class="cat-pill"><span class="emo">🚿</span><span class="lbl">Docce &amp; Igiene</span></div>
+          </div>
+          <div style="padding: 0 10px 10px;">
+            <div class="cat-pill" style="flex-direction: row; justify-content: center; gap: 6px; padding: 5px;">
+              <span class="emo" style="font-size:13px;">👕</span>
+              <span class="lbl">Vestiario</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-emerald" style="padding: 10px 12px; display:flex; align-items:center; gap: 10px; margin-top: auto;">
+          <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--brand-700); font-size: 16px;"></i>
+          <div style="font-size: 10.5px; color: var(--brand-900); line-height: 1.38;">
+            <strong>Smart Tags multilingua:</strong> anche cercando parole semplici come <em>"doccia"</em> o <em>"pranzo"</em> nella propria lingua, la mappa filtra subito i servizi pertinenti.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">05 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: LA SCHEDA SERVIZIO ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-id-card"></i> 05 • La Scheda Servizio</div>
+        <h2 class="slide-title">Tutte le info vitali,<br>pronte in un solo colpo d'occhio</h2>
+        <p class="slide-lead">
+          Ogni scheda risponde alle quattro domande essenziali: <em>è attivo oggi? dove si trova? come si accede? a che ora apre?</em>
+        </p>
+
+        <!-- Realistic ServiceCard Mockup -->
+        <div class="sc-mock">
+          <div class="sc-banner">
+            <div class="sc-badges-top">
+              <span class="sc-cat-badge">🚿 Docce &amp; Igiene</span>
+              <span class="sc-status-badge"><span style="width:6px;height:6px;border-radius:50%;background:#fff;"></span> Regolare</span>
+            </div>
+            <div>
+              <div style="font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-200); font-weight: 700;">Ente Gestore del Territorio</div>
+              <div style="font-size: 14px; font-weight: 800; line-height: 1.15;">Servizio Docce e Cura della Persona</div>
+            </div>
+          </div>
+
+          <div class="sc-body">
+            <div class="sc-addr">
+              <i class="fa-solid fa-location-dot" style="color: var(--brand-600);"></i>
+              <span>Via di riferimento, Como (CO)</span>
+            </div>
+
+            <div class="sc-access">
+              <div style="width:26px;height:26px;border-radius:8px;background:#d1fae5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">
+                <i class="fa-solid fa-door-open"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size: 8px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 800; color: #065f46; opacity: 0.8;">Modalità di accesso</div>
+                <div style="font-size: 10.5px; font-weight: 800; color: #064e3b;">Accesso libero / Tramite Porta Aperta</div>
+              </div>
+              <span style="font-size: 8.5px; font-weight: 800; background:#fff; border:1px solid #a7f3d0; color:#047857; padding:3px 7px; border-radius:999px;">Porta Aperta →</span>
+            </div>
+
+            <div class="sc-hours">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <span style="font-weight: 800; color: var(--slate-700); display:flex; align-items:center; gap:5px;">
+                  <i class="fa-regular fa-clock" style="color: var(--brand-600);"></i> Orari di apertura
+                </span>
+                <span style="background:#fff; border:1px solid var(--slate-200); padding:1px 7px; border-radius:999px; font-size:8.5px; font-weight:700; color:var(--slate-600);">Lun – Ven</span>
+              </div>
+              <div style="background: var(--brand-50); border-radius: 8px; padding: 5px 8px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight: 800; color: var(--brand-900); font-size:9.5px;">Lunedì <span style="background:var(--brand-600);color:#fff;font-size:7.5px;padding:1px 5px;border-radius:999px;margin-left:3px;">OGGI</span></span>
+                <span style="font-weight: 700; color: var(--brand-800); font-size:9.5px;">09:00 – 12:30</span>
+              </div>
+            </div>
+
+            <div class="sc-actions">
+              <div class="sc-btn" style="background: var(--slate-100); color: var(--slate-700);">
+                <i class="fa-solid fa-phone"></i> Contatti
+              </div>
+              <div class="sc-btn" style="background: var(--brand-600); color: #ffffff;">
+                <i class="fa-solid fa-diamond-turn-right"></i> GPS
+              </div>
+              <div class="sc-btn" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
+                <i class="fa-solid fa-share-nodes"></i> Condividi
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto;">
+          <div class="card" style="padding: 9px 11px;">
+            <div style="font-size: 10px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px;">
+              Stati sempre visibili
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              <span style="font-size:8.5px;font-weight:800;background:#10b981;color:#fff;padding:2px 6px;border-radius:999px;">Regolare</span>
+              <span style="font-size:8.5px;font-weight:800;background:#f59e0b;color:#fff;padding:2px 6px;border-radius:999px;">Variazione</span>
+              <span style="font-size:8.5px;font-weight:800;background:#dc2626;color:#fff;padding:2px 6px;border-radius:999px;">Sospeso</span>
+            </div>
+          </div>
+          <div class="card" style="padding: 9px 11px;">
+            <div style="font-size: 10px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px;">
+              Azioni in 1 tocco
+            </div>
+            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">
+              Chiama, invia mail, apri Google/Apple Maps o condividi.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">06 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: 12 LINGUE & CONDIVISIONE ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+      <div class="bg-blob-tr"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-globe"></i> 06 • Inclusività &amp; Lingue</div>
+        <h2 class="slide-title">Parla 12 lingue e si<br>condivide nella lingua giusta</h2>
+        <p class="slide-lead">
+          Al primo accesso l'utente sceglie la propria lingua (con supporto completo <strong>RTL da destra a sinistra</strong> per Arabo e Urdu) e un <strong>Tour guidato</strong> interattivo.
+        </p>
+
+        <div class="lang-grid">
+          <div class="lang-tile"><span>🇮🇹</span><span>Italiano</span></div>
+          <div class="lang-tile"><span>🇬🇧</span><span>English</span></div>
+          <div class="lang-tile"><span>🇫🇷</span><span>Français</span></div>
+          <div class="lang-tile"><span>🇪🇸</span><span>Español</span></div>
+          <div class="lang-tile"><span>🇷🇴</span><span>Română</span></div>
+          <div class="lang-tile"><span>🇷🇺</span><span>Русский</span></div>
+          <div class="lang-tile"><span>🇸🇦</span><span>العربية</span><span class="rtl-tag">RTL</span></div>
+          <div class="lang-tile"><span>🇵🇰</span><span>اردو</span><span class="rtl-tag">RTL</span></div>
+          <div class="lang-tile"><span>🇮🇳</span><span>हिन्दी</span></div>
+          <div class="lang-tile"><span>🇺🇦</span><span>Українська</span></div>
+          <div class="lang-tile"><span>🇰🇪</span><span>Kiswahili</span></div>
+          <div class="lang-tile"><span>🇹🇷</span><span>Türkçe</span></div>
+        </div>
+
+        <div class="wa-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:30px;height:30px;border-radius:10px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <div style="font-size: 11.5px; font-weight: 800; color: #14532d;">Condivisione Intelligente</div>
+                <div style="font-size: 9.5px; color: #15803d;">WhatsApp • Telegram • Email • Copia testo</div>
+              </div>
+            </div>
+            <span style="font-size: 9px; font-weight: 800; background:#fff; color:#15803d; padding:3px 8px; border-radius:999px; border:1px solid #86efac;">12 lingue</span>
+          </div>
+
+          <div class="wa-bubble">
+            <div style="font-weight: 800; color: var(--slate-900); margin-bottom: 3px;">*Ecco le informazioni per:* Servizio Mensa</div>
+            <div>📍 <strong>Indirizzo:</strong> Via ... , Como</div>
+            <div>🔑 <strong>Accesso:</strong> Accesso libero / Con tessera</div>
+            <div>🕒 <strong>Orari:</strong> Lun–Dom 12:00 – 13:30</div>
+            <div>🗺️ <strong>Mappa:</strong> https://maps.google.com/...</div>
+          </div>
+
+          <p style="font-size: 10px; color: #166534; margin-top: 8px; line-height: 1.38;">
+            Un volontario italiano può usare l'app in italiano e premere <strong>Condividi</strong> scegliendo ad esempio <em>Arabo, Inglese o Francese</em> per inviare il messaggio già tradotto.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">07 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: NOTIZIE & EMERGENZE ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-bell"></i> 07 • Tempo Reale &amp; Sicurezza</div>
+        <h2 class="slide-title">Notizie in tempo reale,<br>allerte push ed emergenze</h2>
+        <p class="slide-lead">
+          Oltre alla mappa, l'app integra una bacheca live del Coordinamento e una sezione dedicata alle chiamate d'emergenza H24.
+        </p>
+
+        <!-- News Mockup -->
+        <div class="news-hero-mini">
+          <div style="display:flex; align-items:center; gap:7px; font-size: 13px; font-weight: 800;">
+            <span>📢</span>
+            <span>Aggiornamenti dal Coordinamento</span>
+          </div>
+          <div style="font-size: 9.5px; opacity: 0.92; margin-top: 2px;">
+            Cambi orario, Piano Inverno / Emergenza Freddo e notifiche push sul telefono.
+          </div>
+        </div>
+
+        <div class="alert-card-mini">
+          <div style="height: 4px; background: #dc2626;"></div>
+          <div style="padding: 9px 11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:9px;font-weight:800;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;padding:2px 7px;border-radius:999px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> Emergenza / Avviso
+              </span>
+              <span style="font-size:9px;color:var(--slate-400);font-weight:600;"><i class="fa-regular fa-clock"></i> Tempo reale</span>
+            </div>
+            <div style="font-size: 11.5px; font-weight: 800; color: var(--slate-900);">Piano Inverno / Apertura Straordinaria</div>
+            <div style="font-size: 10px; color: var(--slate-600); margin-top: 2px;">Rimando diretto alla scheda servizio collegata con avviso in sovraimpressione all'apertura.</div>
+          </div>
+        </div>
+
+        <!-- Emergency Mockup -->
+        <div class="em-box">
+          <div style="font-size: 13px; font-weight: 800; display:flex; align-items:center; gap:7px;">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>Numeri di Emergenza H24</span>
+          </div>
+          <div style="font-size: 9.5px; color: #fee2e2; margin-top: 2px;">
+            Chiamate gratuite e attive 24 ore su 24 per urgenze mediche o di sicurezza.
+          </div>
+        </div>
+
+        <div class="em-row">
+          <div class="em-num-card">
+            <div class="em-num-badge" style="background:#fef2f2; color:#dc2626;">112</div>
+            <div>
+              <div style="font-size: 10.5px; font-weight: 800; color: var(--slate-900);">Emergenze</div>
+              <div style="font-size: 8.5px; color: var(--slate-500);">Numero Unico</div>
+            </div>
+          </div>
+          <div class="em-num-card" style="border-color: var(--brand-200);">
+            <div class="em-num-badge" style="background:#ecfdf5; color:#059669;">118</div>
+            <div>
+              <div style="font-size: 10.5px; font-weight: 800; color: var(--slate-900);">Sanitario</div>
+              <div style="font-size: 8.5px; color: var(--slate-500);">Soccorso Medico</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Bottom Nav Mockup -->
+        <div class="bottom-nav-mock">
+          <div class="bn-item" style="background: var(--brand-50); color: var(--brand-700);">
+            <i class="fa-solid fa-layer-group" style="font-size:12px;"></i>
+            <span>Esplora Servizi</span>
+          </div>
+          <div class="bn-item" style="color: var(--slate-600);">
+            <i class="fa-solid fa-bell" style="font-size:12px; color: var(--warm-500);"></i>
+            <span>Notizie &amp; Allerta</span>
+          </div>
+          <div class="bn-item" style="color: var(--slate-600);">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size:12px; color: #dc2626;"></i>
+            <span>Emergenze</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">08 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: PWA & RETE OPERATORI ==================== -->
+    <section class="slide">
+      <div class="top-bar-accent"></div>
+      <div class="bg-blob-bl"></div>
+
+      <div class="slide-pad">
+        <div class="eyebrow"><i class="fa-solid fa-network-wired"></i> 08 • Tecnologia &amp; Rete</div>
+        <h2 class="slide-title">Leggera come un'app,<br>gestita dalla rete locale</h2>
+        <p class="slide-lead">
+          Costruita come <strong>Progressive Web App (PWA)</strong>: si apre da qualsiasi link senza passare dagli store e resta consultabile anche senza internet.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+          <div class="card" style="padding: 10px 11px;">
+            <div style="color: var(--brand-600); font-size: 16px; margin-bottom: 4px;"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--slate-900); margin-bottom: 2px;">Installabile in 1 tap</div>
+            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">Funziona su Android, iPhone (Safari) e PC a schermo intero, occupando pochissimo spazio.</div>
+          </div>
+          <div class="card" style="padding: 10px 11px;">
+            <div style="color: var(--brand-600); font-size: 16px; margin-bottom: 4px;"><i class="fa-solid fa-wifi"></i></div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--slate-900); margin-bottom: 2px;">Modalità Offline</div>
+            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">Una volta salvata sul telefono, l'interfaccia e le informazioni restano consultabili anche senza rete.</div>
+          </div>
+        </div>
+
+        <div class="card-emerald" style="padding: 11px 13px; margin-bottom: 10px;">
+          <div style="display:flex; align-items:center; gap: 7px; font-size: 11.5px; font-weight: 800; color: var(--brand-900); margin-bottom: 4px;">
+            <i class="fa-solid fa-sliders" style="color: var(--brand-700);"></i>
+            <span>Pannello Operatori &amp; Traduzione Automatica</span>
+          </div>
+          <p style="font-size: 10px; color: var(--brand-900); line-height: 1.4;">
+            Gli operatori autorizzati gestiscono schede, Smart Tags e notizie tramite <strong>16 template rapidi</strong> (chiusure, spostamenti sede, raccolta urgente, posti esauriti) tradotti automaticamente in tutte le 12 lingue.
+          </p>
+        </div>
+
+        <div class="card" style="padding: 11px 13px; margin-top: auto;">
+          <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500);">
+            Realtà ed Enti della Rete
+          </div>
+          <div class="org-wrap">
+            <span class="org-pill"><span class="dot"></span>Coordinamento Vicini di Strada</span>
+            <span class="org-pill"><span class="dot"></span>Fondazione Caritas</span>
+            <span class="org-pill"><span class="dot"></span>Fondazione Somaschi</span>
+            <span class="org-pill"><span class="dot"></span>Incroci ODV</span>
+            <span class="org-pill"><span class="dot"></span>Piccola Casa Federico Ozanam</span>
+            <span class="org-pill"><span class="dot"></span>Parrocchia di Rebbio</span>
+            <span class="org-pill"><span class="dot"></span>ASCI Don Guanella / Suore Vincenziane</span>
+            <span class="org-pill"><span class="dot"></span>Osservatorio Giuridico Diritti Migranti</span>
+            <span class="org-pill"><span class="dot"></span>Associazione Lachesi</span>
+            <span class="org-pill"><span class="dot"></span>Como Accoglie</span>
+            <span class="org-pill"><span class="dot"></span>Legàmi</span>
+            <span class="org-pill"><span class="dot"></span>Coop. Sociale Symploké</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="page-pill">09 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: CHIUSURA & CTA ==================== -->
+    <section class="slide slide-cover">
+      <div class="cover-glow-1"></div>
+      <div class="cover-glow-2"></div>
+      <div class="cover-grid-pattern"></div>
+
+      <div class="slide-pad" style="padding: 26px 24px 22px; text-align: center; align-items: center;">
+        <div class="cover-top-badge" style="margin: 0 auto 14px;">
+          <i class="fa-solid fa-qrcode" style="color: var(--brand-300);"></i>
+          <span>Provala e Condividila Ora</span>
+        </div>
+
+        <h2 style="font-size: 26px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 8px;">
+          Un piccolo gesto,<br>un orientamento concreto
+        </h2>
+        <p style="font-size: 12px; color: rgba(240,253,247,0.86); line-height: 1.45; max-width: 92%;">
+          Inquadra il QR code con la fotocamera o apri il link per consultare i servizi di Como e salvare l'app sul tuo smartphone.
+        </p>
+
+        <div class="qr-card" style="width: 100%;">
+          <div class="qr-box">
+            <!-- QR_SVG_PLACEHOLDER -->
+          </div>
+          <div style="font-size: 12px; font-weight: 800; color: var(--slate-900); margin-bottom: 6px;">
+            Vicini di Strada Como — Mappa Servizi
+          </div>
+          <div class="url-pill">
+            https://lorenzocarbone.github.io/portaleaccoglienzacomo/
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 2px;">
+          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px 6px;">
+            <div style="font-size: 16px; margin-bottom: 3px;">📱</div>
+            <div style="font-size: 9.5px; font-weight: 700;">Apri da browser</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px 6px;">
+            <div style="font-size: 16px; margin-bottom: 3px;">⬇️</div>
+            <div style="font-size: 9.5px; font-weight: 700;">Installa su Home</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px 6px;">
+            <div style="font-size: 16px; margin-bottom: 3px;">💬</div>
+            <div style="font-size: 9.5px; font-weight: 700;">Invia su WhatsApp</div>
+          </div>
+        </div>
+
+        <div class="cover-bottom-note" style="width: 100%; margin-top: auto;">
+          <span>Coordinamento Vicini di Strada • Como</span>
+          <span>10 / 10</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
