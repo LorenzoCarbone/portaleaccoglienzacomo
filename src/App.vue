@@ -60,6 +60,7 @@
 
       <!-- Filtro Categorie con scorrimento automatico elegante -->
       <CategoryFilter
+        data-tour="category-filter"
         :categories="categories"
         :selected-category="selectedCategory"
         :get-service-count="getServiceCount"
@@ -99,6 +100,7 @@
             v-for="(service, idx) in filteredServices"
             :key="service.id"
             :data-tour="idx === 0 ? 'first-card' : null"
+            :is-first-card="idx === 0"
             :service="service"
             :is-hours-expanded="isHoursExpanded(service.id)"
             :is-highlighted="highlightedServiceId === service.id"

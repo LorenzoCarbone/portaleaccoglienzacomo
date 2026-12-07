@@ -153,13 +153,49 @@ const steps = [
     tipKey: 'tour_step2_tip1'
   },
   {
-    selector: '[data-tour="first-card"]',
+    selector: '[data-tour="category-filter"]',
     fixed: false,
-    icon: 'fa-solid fa-address-book',
-    badgeClass: 'bg-emerald-600',
+    icon: 'fa-solid fa-filter',
+    badgeClass: 'bg-indigo-600',
     titleKey: 'tour_step3_title',
     descKey: 'tour_step3_desc',
     tipKey: 'tour_step3_tip1'
+  },
+  {
+    selector: '[data-tour="first-card-info"]',
+    fixed: false,
+    icon: 'fa-regular fa-clock',
+    badgeClass: 'bg-teal-600',
+    titleKey: 'tour_step4_title',
+    descKey: 'tour_step4_desc',
+    tipKey: 'tour_step4_tip1'
+  },
+  {
+    selector: '[data-tour="first-card-contact"]',
+    fixed: false,
+    icon: 'fa-solid fa-address-book',
+    badgeClass: 'bg-emerald-600',
+    titleKey: 'tour_step5_title',
+    descKey: 'tour_step5_desc',
+    tipKey: 'tour_step5_tip1'
+  },
+  {
+    selector: '[data-tour="first-card-gps"]',
+    fixed: false,
+    icon: 'fa-solid fa-diamond-turn-right',
+    badgeClass: 'bg-brand-600',
+    titleKey: 'tour_step6_title',
+    descKey: 'tour_step6_desc',
+    tipKey: 'tour_step6_tip1'
+  },
+  {
+    selector: '[data-tour="first-card-share"]',
+    fixed: false,
+    icon: 'fa-solid fa-share-nodes',
+    badgeClass: 'bg-emerald-600',
+    titleKey: 'tour_step7_title',
+    descKey: 'tour_step7_desc',
+    tipKey: 'tour_step7_tip1'
   },
   {
     selector: '[data-tour="bottom-nav"]',
@@ -167,18 +203,9 @@ const steps = [
     fixed: true,
     icon: 'fa-solid fa-compass',
     badgeClass: 'bg-amber-500',
-    titleKey: 'tour_step4_title',
-    descKey: 'tour_step4_desc',
-    tipKey: 'tour_step4_tip1'
-  },
-  {
-    selector: '[data-tour="share-banner"]',
-    fixed: false,
-    icon: 'fa-solid fa-share-nodes',
-    badgeClass: 'bg-emerald-600',
-    titleKey: 'tour_step5_title',
-    descKey: 'tour_step5_desc',
-    tipKey: 'tour_step5_tip1'
+    titleKey: 'tour_step8_title',
+    descKey: 'tour_step8_desc',
+    tipKey: 'tour_step8_tip1'
   }
 ]
 

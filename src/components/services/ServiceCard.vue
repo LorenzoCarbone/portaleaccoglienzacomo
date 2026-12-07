@@ -63,6 +63,7 @@
         <!-- SEZIONE 1: MODALITÀ DI ACCESSO (Sempre visibile e ben differenziata) -->
         <div
           v-if="accessDisplay"
+          :data-tour="isFirstCard ? 'first-card-info' : null"
           class="rounded-2xl p-3 border flex items-start gap-2.5 transition"
           :class="accessDisplay.boxClass"
         >
@@ -261,6 +262,7 @@
     <div class="p-5 pt-0 grid grid-cols-3 gap-2 sm:gap-3">
       <!-- Tasto Contatti -->
       <button
+        :data-tour="isFirstCard ? 'first-card-contact' : null"
         @click="$emit('open-contact', service)"
         :title="t('btn_contact')"
         class="w-full h-full bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
@@ -271,6 +273,7 @@
 
       <!-- Tasto GPS / Direzioni -->
       <a
+        :data-tour="isFirstCard ? 'first-card-gps' : null"
         :href="getNavigationUrl(service.address)"
         target="_blank"
         rel="noopener noreferrer"
@@ -283,6 +286,7 @@
 
       <!-- Tasto Condividi -->
       <button
+        :data-tour="isFirstCard ? 'first-card-share' : null"
         @click="$emit('open-share', service)"
         :title="t('btn_share')"
         class="w-full h-full bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
@@ -300,6 +304,7 @@ import { parseServiceHoursData, getStructuredScheduleRows } from '../../composab
 
 const props = defineProps({
   service: Object,
+  isFirstCard: Boolean,
   isHoursExpanded: Boolean,
   isHighlighted: Boolean,
   currentLangCode: String,
