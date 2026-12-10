@@ -250,38 +250,106 @@
 
     /* SLIDE 1: COVER */
     .slide-cover {
-      background: linear-gradient(155deg, #1d7f57 0%, #145e3f 42%, #0e3a27 100%);
+      background: linear-gradient(160deg, #1a7651 0%, #124d35 48%, #0a2e20 100%);
       color: #ffffff;
     }
     .cover-glow-1 {
       position: absolute;
-      top: -80px;
-      right: -60px;
-      width: 280px;
-      height: 280px;
+      top: -70px;
+      right: -50px;
+      width: 290px;
+      height: 290px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(127, 232, 181, 0.25) 0%, rgba(20, 94, 63, 0) 70%);
+      background: radial-gradient(circle, rgba(127, 232, 181, 0.22) 0%, rgba(20, 94, 63, 0) 70%);
       pointer-events: none;
     }
     .cover-glow-2 {
       position: absolute;
-      bottom: -90px;
-      left: -70px;
+      bottom: -80px;
+      left: -60px;
       width: 260px;
       height: 260px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(38, 184, 121, 0.22) 0%, rgba(14, 58, 39, 0) 70%);
+      background: radial-gradient(circle, rgba(38, 184, 121, 0.2) 0%, rgba(14, 58, 39, 0) 70%);
       pointer-events: none;
     }
-    .cover-grid-pattern {
+    .cover-map-bg {
       position: absolute;
       inset: 0;
-      opacity: 0.07;
-      background-image:
-        linear-gradient(to right, #ffffff 1px, transparent 1px),
-        linear-gradient(to bottom, #ffffff 1px, transparent 1px);
-      background-size: 28px 28px;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      z-index: 0;
+    }
+    .cover-kicker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 24px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--brand-200);
+    }
+    .cover-app-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 12px 6px 6px;
+      border-radius: 16px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .cover-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cover-app-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-200);
+      line-height: 1.2;
+    }
+    .cover-app-subtag {
+      font-size: 9px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .cover-headline {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .cover-sub {
+      font-size: 13px;
+      line-height: 1.52;
+      color: rgba(240, 253, 247, 0.88);
+      font-weight: 400;
+      max-width: 96%;
+    }
+    .cover-divider {
+      width: 44px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: var(--brand-400);
+      margin: 20px 0 18px;
     }
     .cover-top-badge {
       display: inline-flex;
@@ -297,48 +365,6 @@
       text-transform: uppercase;
       color: var(--brand-200);
       width: fit-content;
-    }
-    .cover-logo-wrap {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 18px 36px rgba(5, 31, 20, 0.35);
-      margin: 26px 0 18px;
-    }
-    .cover-brand-name {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--brand-300);
-      margin-bottom: 8px;
-    }
-    .cover-headline {
-      font-size: 34px;
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-    .cover-sub {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: rgba(240, 253, 247, 0.88);
-      font-weight: 400;
-      max-width: 92%;
-    }
-    .cover-divider {
-      width: 48px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--brand-400);
-      margin: 20px 0;
     }
     .cover-stats-card {
       margin-top: auto;
@@ -783,6 +809,17 @@
       font-weight: 700;
       color: var(--slate-800);
     }
+    .lang-code {
+      font-size: 8.5px;
+      font-weight: 800;
+      background: var(--brand-50);
+      color: var(--brand-800);
+      border: 1px solid var(--brand-200);
+      padding: 2px 5px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
     .lang-tile .rtl-tag {
       font-size: 8px;
       background: var(--brand-100);
@@ -930,16 +967,33 @@
       align-items: center;
       justify-content: center;
     }
+    .cta-open-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--brand-600), var(--brand-800));
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-radius: 14px;
+      margin: 10px 0 8px;
+      box-shadow: 0 8px 18px rgba(18, 77, 53, 0.25);
+    }
     .url-pill {
       display: inline-block;
       background: var(--brand-50);
       border: 1px solid var(--brand-200);
-      color: var(--brand-900);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 6px 11px;
+      color: var(--brand-800);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 5px 10px;
       border-radius: 999px;
       word-break: break-all;
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -960,50 +1014,127 @@
     <section class="slide slide-cover">
       <div class="cover-glow-1"></div>
       <div class="cover-glow-2"></div>
-      <div class="cover-grid-pattern"></div>
 
-      <div class="slide-pad" style="padding: 28px 24px 24px;">
-        <div class="cover-top-badge">
-          <i class="fa-solid fa-location-dot" style="color: var(--brand-300);"></i>
-          <span>Coordinamento Vicini di Strada • Como</span>
+      <!-- Stylized Editorial Map with Service Pins (no lake shape) -->
+      <svg class="cover-map-bg" viewBox="0 0 431 767" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Secondary urban street fabric (subtle fine cartographic roads) -->
+        <g stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Upper subtle streets -->
+          <path d="M-10 120 L135 98 L280 132 L445 105"/>
+          <path d="M180 -10 L215 160 L232 340"/>
+          <path d="M335 -10 L315 195 L350 380"/>
+          <path d="M-10 355 L110 342 L225 322 L370 338 L445 325"/>
+          <!-- Historic central street grid in lower-middle open area -->
+          <path d="M58 430 L215 415 L235 585 L75 602 Z"/>
+          <path d="M98 426 L115 598"/>
+          <path d="M138 422 L155 594"/>
+          <path d="M178 418 L195 590"/>
+          <path d="M62 472 L220 457"/>
+          <path d="M67 514 L225 499"/>
+          <path d="M71 556 L230 541"/>
+          <!-- Surrounding neighborhood streets -->
+          <path d="M20 455 L60 448"/>
+          <path d="M-10 520 L68 514"/>
+          <path d="M-10 582 L74 574"/>
+          <path d="M232 475 L345 462 L445 485"/>
+          <path d="M238 532 L365 518 L445 538"/>
+          <path d="M295 395 L322 575 L348 690"/>
+          <path d="M368 380 L392 548 L412 675"/>
+          <path d="M30 610 L185 645 L335 628 L445 642"/>
+          <path d="M145 270 L188 390"/>
+          <path d="M45 290 L88 415"/>
+        </g>
+
+        <!-- Primary urban avenues (wider soft cartographic strokes) -->
+        <g stroke="rgba(255, 255, 255, 0.095)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M210 -10 C228 95, 224 205, 240 315 C255 415, 255 505, 265 592 C272 665, 288 725, 305 775"/>
+          <path d="M-15 445 C75 432, 165 418, 255 415 C325 412, 385 432, 450 422"/>
+          <path d="M-15 625 C85 604, 175 595, 265 592 C335 590, 395 602, 450 588"/>
+          <path d="M18 -10 C25 140, 32 310, 48 440 C62 545, 48 640, 32 775"/>
+          <path d="M240 315 C305 305, 375 318, 450 302"/>
+        </g>
+
+        <!-- Service Map Pins (teardrops with crisp minimalist service icons) -->
+        <!-- Pin 1: Mense & Cibo (fork & spoon) -->
+        <g transform="translate(298, 464)">
+          <path d="M0 0 C-9.5 0 -16 7 -16 15.8 C-16 26.8 0 41 0 41 C0 41 16 26.8 16 15.8 C16 7 9.5 0 0 0 Z" fill="rgba(127, 232, 181, 0.22)" stroke="rgba(217, 251, 232, 0.45)" stroke-width="1.1"/>
+          <g stroke="#d9fbe8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M-4 9.5 L-4 14.5 M-6.2 9.5 L-6.2 13 C-6.2 14.2 -1.8 14.2 -1.8 13 L-1.8 9.5 M-4 14.5 L-4 21"/>
+            <path d="M4 9.5 C2.2 9.5 1.8 12.2 4 14.2 L4 21 M4 9.5 C5.8 9.5 6.2 12.2 4 14.2"/>
+          </g>
+        </g>
+
+        <!-- Pin 2: Dormitori e Housing (bed / shelter) -->
+        <g transform="translate(96, 484)">
+          <path d="M0 0 C-9 0 -15 6.5 -15 14.8 C-15 25 0 38 0 38 C0 38 15 25 15 14.8 C15 6.5 9 0 0 0 Z" fill="rgba(76, 213, 150, 0.20)" stroke="rgba(217, 251, 232, 0.42)" stroke-width="1.1"/>
+          <g stroke="#d9fbe8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M-7 19 L-7 11.5 M7 19 L7 14.5 M-7 16.5 L7 16.5"/>
+            <path d="M-4.5 16.5 L-4.5 14 C-4.5 13 -1 13 -1 14 L-1 16.5"/>
+            <path d="M-1 14.2 L4.5 14.2 C6 14.2 7 15 7 16.5"/>
+          </g>
+        </g>
+
+        <!-- Pin 3: Medici & Salute (medical cross) -->
+        <g transform="translate(194, 524)">
+          <path d="M0 0 C-8.5 0 -14 6.2 -14 14 C-14 23.8 0 36 0 36 C0 36 14 23.8 14 14 C14 6.2 8.5 0 0 0 Z" fill="rgba(179, 244, 209, 0.20)" stroke="rgba(217, 251, 232, 0.42)" stroke-width="1.1"/>
+          <path d="M-1.5 9 H1.5 V12.5 H5 V15.5 H1.5 V19 H-1.5 V15.5 H-5 V12.5 H-1.5 Z" fill="#d9fbe8"/>
+        </g>
+
+        <!-- Pin 4: Docce & Igiene (water droplet) -->
+        <g transform="translate(374, 510)">
+          <path d="M0 0 C-8 0 -13.5 5.8 -13.5 13.2 C-13.5 22.5 0 34 0 34 C0 34 13.5 22.5 13.5 13.2 C13.5 5.8 8 0 0 0 Z" fill="rgba(127, 232, 181, 0.19)" stroke="rgba(217, 251, 232, 0.40)" stroke-width="1.1"/>
+          <path d="M0 7.8 C0 7.8 -4.2 12.6 -4.2 15.2 C-4.2 17.6 -2.3 19.3 0 19.3 C2.3 19.3 4.2 17.6 4.2 15.2 C4.2 12.6 0 7.8 0 7.8 Z" fill="#d9fbe8"/>
+        </g>
+      </svg>
+
+      <div class="slide-pad" style="padding: 26px 24px 22px;">
+        <!-- Pure Typographic Coordination Credit (no app icon attached to Vicini di Strada) -->
+        <div class="cover-kicker-top">
+          <span>Coordinamento Vicini di Strada</span>
+          <span style="color: var(--brand-300);">Como</span>
         </div>
 
-        <div class="cover-logo-wrap">
-          <!-- Exact SVG icon from favicon.svg -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="56" height="56">
-            <defs>
-              <linearGradient id="orbGradCover" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#7fe8b5"/>
-                <stop offset="100%" stop-color="#26b879"/>
-              </linearGradient>
-            </defs>
-            <g transform="translate(96, 128) scale(0.5)">
-              <path d="M320 0a128 128 0 1 1 0 256A128 128 0 1 1 320 0z" fill="url(#orbGradCover)"/>
-              <path d="M40 64c22.1 0 40 17.9 40 40l0 40 0 80 0 40.2c0 17 6.7 33.3 18.7 45.3l51.1 51.1c8.3 8.3 21.3 9.6 31 3.1c12.9-8.6 14.7-26.9 3.7-37.8l-15.2-15.2-32-32c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l32 32 15.2 15.2c0 0 0 0 0 0l25.3 25.3c21 21 32.8 49.5 32.8 79.2l0 78.9c0 26.5-21.5 48-48 48l-66.7 0c-17 0-33.3-6.7-45.3-18.7L28.1 393.4C10.1 375.4 0 351 0 325.5L0 224l0-64 0-56C0 81.9 17.9 64 40 64zm560 0c22.1 0 40 17.9 40 40l0 56 0 64 0 101.5c0 25.5-10.1 49.9-28.1 67.9L512 493.3c-12 12-28.3 18.7-45.3 18.7L400 512c-26.5 0-48-21.5-48-48l0-78.9c0-29.7 11.8-58.2 32.8-79.2l25.3-25.3c0 0 0 0 0 0l15.2-15.2 32-32c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-32 32-15.2 15.2c-11 11-9.2 29.2 3.7 37.8c9.7 6.5 22.7 5.2 31-3.1l51.1-51.1c12-12 18.7-28.3 18.7-45.3l0-40.2 0-80 0-40c0-22.1 17.9-40 40-40z" fill="#ffffff"/>
-            </g>
-          </svg>
+        <!-- App Icon clearly tied to the App "Mappa dell'Accoglienza" -->
+        <div class="cover-app-badge-row">
+          <div class="cover-logo-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24">
+              <defs>
+                <linearGradient id="orbGradCover" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#7fe8b5"/>
+                  <stop offset="100%" stop-color="#26b879"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(96, 128) scale(0.5)">
+                <path d="M320 0a128 128 0 1 1 0 256A128 128 0 1 1 320 0z" fill="url(#orbGradCover)"/>
+                <path d="M40 64c22.1 0 40 17.9 40 40l0 40 0 80 0 40.2c0 17 6.7 33.3 18.7 45.3l51.1 51.1c8.3 8.3 21.3 9.6 31 3.1c12.9-8.6 14.7-26.9 3.7-37.8l-15.2-15.2-32-32c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l32 32 15.2 15.2c0 0 0 0 0 0l25.3 25.3c21 21 32.8 49.5 32.8 79.2l0 78.9c0 26.5-21.5 48-48 48l-66.7 0c-17 0-33.3-6.7-45.3-18.7L28.1 393.4C10.1 375.4 0 351 0 325.5L0 224l0-64 0-56C0 81.9 17.9 64 40 64zm560 0c22.1 0 40 17.9 40 40l0 56 0 64 0 101.5c0 25.5-10.1 49.9-28.1 67.9L512 493.3c-12 12-28.3 18.7-45.3 18.7L400 512c-26.5 0-48-21.5-48-48l0-78.9c0-29.7 11.8-58.2 32.8-79.2l25.3-25.3c0 0 0 0 0 0l15.2-15.2 32-32c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-32 32-15.2 15.2c-11 11-9.2 29.2 3.7 37.8c9.7 6.5 22.7 5.2 31-3.1l51.1-51.1c12-12 18.7-28.3 18.7-45.3l0-40.2 0-80 0-40c0-22.1 17.9-40 40-40z" fill="#ffffff"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="cover-app-tag">App &amp; Portale Web</div>
+            <div class="cover-app-subtag">Strumento digitale cittadino</div>
+          </div>
         </div>
 
-        <div class="cover-brand-name">Vicini di Strada • Como</div>
         <h1 class="cover-headline">Mappa<br>dell'Accoglienza</h1>
         <p class="cover-sub">
-          Il portale web e app interattiva nata dal Coordinamento Vicini di Strada per orientare ai servizi di prima necessità e contrastare la grave marginalità sul territorio comasco.
+          Uno strumento unico, continuo e intuitivo per orientare ai servizi di prima necessità e mettere in rete le risorse solidali della città.
         </p>
 
         <div class="cover-divider"></div>
 
-        <div style="font-size: 11.5px; color: rgba(240,253,247,0.85); line-height: 1.5;">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+        <div style="font-size: 11.5px; color: rgba(240,253,247,0.9); line-height: 1.5;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:7px;">
             <i class="fa-solid fa-circle-check" style="color:var(--brand-300);"></i>
-            <span>Un luogo unico, continuo e sempre aggiornato</span>
+            <span>Informazioni aggiornate costantemente e pronte all'uso</span>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:7px;">
             <i class="fa-solid fa-circle-check" style="color:var(--brand-300);"></i>
-            <span>Intuitivo da usare per strada, gratis e senza registrazione</span>
+            <span>Gratis, senza registrazione e consultabile anche offline</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <i class="fa-solid fa-circle-check" style="color:var(--brand-300);"></i>
-            <span>Consultabile anche offline e condivisibile in 12 lingue</span>
+            <span>In continua evoluzione: aperta a nuovi servizi e lingue</span>
           </div>
         </div>
 
@@ -1018,7 +1149,7 @@
           </div>
           <div>
             <div class="cover-stat-val">H24</div>
-            <div class="cover-stat-lbl">Avvisi &amp; Offline</div>
+            <div class="cover-stat-lbl">Sempre Attiva</div>
           </div>
         </div>
 
@@ -1042,39 +1173,53 @@
           Il progetto nasce all'interno del <strong>Coordinamento Vicini di Strada</strong> di Como da un'esigenza concreta emersa nel lavoro quotidiano accanto alle persone senza dimora e in grave difficoltà.
         </p>
 
-        <div class="vs-compare">
-          <div class="compare-box compare-before">
+        <div class="vs-compare" style="gap: 12px; margin-bottom: 14px;">
+          <div class="compare-box compare-before" style="padding: 15px 15px;">
             <div class="compare-head" style="color: #c2410c;">
               <i class="fa-solid fa-triangle-exclamation"></i>
               <span>La difficoltà iniziale sul territorio</span>
             </div>
-            <ul class="compare-list">
+            <ul class="compare-list" style="gap: 7px;">
               <li><i class="fa-solid fa-xmark" style="color:#ea580c; margin-top:3px;"></i><span>Informazioni frammentate tra enti, volantini cartacei e passaparola.</span></li>
               <li><i class="fa-solid fa-xmark" style="color:#ea580c; margin-top:3px;"></i><span>Orari stagionali, chiusure festive o trasferimenti difficili da comunicare subito.</span></li>
               <li><i class="fa-solid fa-xmark" style="color:#ea580c; margin-top:3px;"></i><span>Barriere linguistiche che rendono complesso spiegare dove e come accedere.</span></li>
             </ul>
           </div>
 
-          <div class="compare-box compare-after">
+          <div class="compare-box compare-after" style="padding: 15px 15px;">
             <div class="compare-head" style="color: var(--brand-800);">
               <i class="fa-solid fa-compass"></i>
               <span>La scelta condivisa dal Coordinamento</span>
             </div>
-            <ul class="compare-list">
+            <ul class="compare-list" style="gap: 7px;">
               <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Un luogo unico di informazione continua:</strong> tutta la rete cittadina raccolta in un solo strumento.</span></li>
-              <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Aggiornamento diretto e in tempo reale:</strong> gli enti possono segnalare variazioni all'istante.</span></li>
-              <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Design accessibile e multilingua:</strong> pensato prima di tutto per lo smartphone.</span></li>
+              <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Aggiornamento costante e centralizzato:</strong> variazioni e chiusure pubblicate in modo ordinato e tempestivo.</span></li>
+              <li><i class="fa-solid fa-check" style="color:var(--brand-600); margin-top:3px;"></i><span><strong>Progetto vivo e adattabile:</strong> pronto a crescere con nuovi servizi, funzioni e lingue nel tempo.</span></li>
             </ul>
           </div>
         </div>
 
-        <div class="quote-banner">
-          «Non una semplice lista statica, ma una <strong>bussola viva</strong> costruita insieme alle associazioni di Como per trasformare la mappa della città in un ponte rapido verso l'accoglienza.»
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto;">
+          <div class="card" style="padding: 11px 8px; text-align:center;">
+            <div style="color:var(--brand-600); font-size:14px; margin-bottom:4px;"><i class="fa-solid fa-clock"></i></div>
+            <div style="font-size:10.5px; font-weight:800; color:var(--slate-900);">Continuo</div>
+            <div style="font-size:9px; color:var(--slate-500); margin-top:2px;">Sempre attivo H24</div>
+          </div>
+          <div class="card" style="padding: 11px 8px; text-align:center;">
+            <div style="color:var(--brand-600); font-size:14px; margin-bottom:4px;"><i class="fa-solid fa-hand-pointer"></i></div>
+            <div style="font-size:10.5px; font-weight:800; color:var(--slate-900);">Intuitivo</div>
+            <div style="font-size:9px; color:var(--slate-500); margin-top:2px;">Chiaro a colpo d'occhio</div>
+          </div>
+          <div class="card" style="padding: 11px 8px; text-align:center;">
+            <div style="color:var(--brand-600); font-size:14px; margin-bottom:4px;"><i class="fa-solid fa-arrows-rotate"></i></div>
+            <div style="font-size:10.5px; font-weight:800; color:var(--slate-900);">Aggiornato</div>
+            <div style="font-size:9px; color:var(--slate-500); margin-top:2px;">Vivo e modificabile</div>
+          </div>
         </div>
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">02 / 10</span>
       </div>
     </section>
@@ -1118,7 +1263,7 @@
             </div>
             <div>
               <div class="pillar-title">Pronta per emergenze e Piano Inverno</div>
-              <div class="pillar-desc">Diffonde avvisi prioritari (es. Emergenza Freddo, posti letto esauriti) con notifiche push e accesso immediato a 112 e 118.</div>
+              <div class="pillar-desc">Evidenzia avvisi prioritari (es. Emergenza Freddo, posti letto esauriti) direttamente all'apertura e offre chiamata rapida a 112 e 118.</div>
             </div>
           </div>
 
@@ -1135,7 +1280,7 @@
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">03 / 10</span>
       </div>
     </section>
@@ -1204,20 +1349,20 @@
             <div class="persona-body">
               <div class="persona-top">
                 <div class="persona-badge" style="background: var(--slate-100); color: var(--slate-800);">
-                  <i class="fa-solid fa-user-shield"></i>
+                  <i class="fa-solid fa-building-ngo"></i>
                 </div>
                 <div>
-                  <div class="persona-sub" style="color: var(--slate-500);">Gestione coordinata</div>
-                  <div class="persona-role">Enti, Associazioni e Operatori</div>
+                  <div class="persona-sub" style="color: var(--slate-500);">Rete territoriale</div>
+                  <div class="persona-role">Enti, Associazioni e Servizi Sociali</div>
                 </div>
               </div>
               <p style="font-size: 11px; color: var(--slate-600); line-height: 1.4;">
-                Accedono all'Area Operatori riservata per modificare orari, pubblicare avvisi urgenti e inviare notifiche push con traduzione automatica.
+                Utilizzano la mappa per orientare gli utenti verso gli altri nodi della rete e comunicano variazioni o nuovi bisogni al coordinamento centralizzato che aggiorna il portale.
               </p>
               <div class="persona-points">
-                <span class="mini-chip">Dashboard dedicata</span>
-                <span class="mini-chip">Template rapidi</span>
-                <span class="mini-chip">Traduzione auto</span>
+                <span class="mini-chip">Gestione centralizzata</span>
+                <span class="mini-chip">Dati verificati</span>
+                <span class="mini-chip">Rete cittadina</span>
               </div>
             </div>
           </div>
@@ -1225,7 +1370,7 @@
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">04 / 10</span>
       </div>
     </section>
@@ -1254,7 +1399,7 @@
             <div class="mock-header-actions">
               <span class="mock-hbtn mock-hbtn-green"><i class="fa-solid fa-download"></i> Scarica</span>
               <span class="mock-hbtn"><i class="fa-solid fa-circle-question" style="color:var(--brand-300);"></i></span>
-              <span class="mock-hbtn">🇮🇹 <i class="fa-solid fa-chevron-down" style="font-size:7px;"></i></span>
+              <span class="mock-hbtn"><i class="fa-solid fa-globe" style="color:var(--brand-300);"></i> IT <i class="fa-solid fa-chevron-down" style="font-size:7px;"></i></span>
             </div>
           </div>
 
@@ -1306,7 +1451,7 @@
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">05 / 10</span>
       </div>
     </section>
@@ -1339,6 +1484,14 @@
             <div class="sc-addr">
               <i class="fa-solid fa-location-dot" style="color: var(--brand-600);"></i>
               <span>Via di riferimento, Como (CO)</span>
+            </div>
+
+            <div style="background:#fef3c7; border:1px solid #fcd34d; border-radius:10px; padding:7px 10px; display:flex; align-items:flex-start; gap:7px;">
+              <i class="fa-solid fa-clock-rotate-left" style="color:#d97706; font-size:10px; margin-top:2px;"></i>
+              <div>
+                <div style="font-size:7.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#b45309;">Info / Orari Temporanei</div>
+                <div style="font-size:9.5px; font-weight:700; color:#78350f;">Avvisi temporanei per festività o aperture straordinarie sempre evidenziati.</div>
+              </div>
             </div>
 
             <div class="sc-access">
@@ -1379,30 +1532,31 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto;">
-          <div class="card" style="padding: 9px 11px;">
-            <div style="font-size: 10px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto;">
+          <div class="card" style="padding: 10px 12px;">
+            <div style="font-size: 10.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 4px;">
               Stati sempre visibili
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom: 4px;">
               <span style="font-size:8.5px;font-weight:800;background:#10b981;color:#fff;padding:2px 6px;border-radius:999px;">Regolare</span>
               <span style="font-size:8.5px;font-weight:800;background:#f59e0b;color:#fff;padding:2px 6px;border-radius:999px;">Variazione</span>
               <span style="font-size:8.5px;font-weight:800;background:#dc2626;color:#fff;padding:2px 6px;border-radius:999px;">Sospeso</span>
             </div>
+            <div style="font-size: 9px; color: var(--slate-500);">Aggiornati in tempo reale dagli enti.</div>
           </div>
-          <div class="card" style="padding: 9px 11px;">
-            <div style="font-size: 10px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px;">
+          <div class="card" style="padding: 10px 12px;">
+            <div style="font-size: 10.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 4px;">
               Azioni in 1 tocco
             </div>
-            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">
-              Chiama, invia mail, apri Google/Apple Maps o condividi.
+            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.38;">
+              Chiama direttamente, invia una mail, apri Google/Apple Maps o condividi la scheda.
             </div>
           </div>
         </div>
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">06 / 10</span>
       </div>
     </section>
@@ -1420,18 +1574,18 @@
         </p>
 
         <div class="lang-grid">
-          <div class="lang-tile"><span>🇮🇹</span><span>Italiano</span></div>
-          <div class="lang-tile"><span>🇬🇧</span><span>English</span></div>
-          <div class="lang-tile"><span>🇫🇷</span><span>Français</span></div>
-          <div class="lang-tile"><span>🇪🇸</span><span>Español</span></div>
-          <div class="lang-tile"><span>🇷🇴</span><span>Română</span></div>
-          <div class="lang-tile"><span>🇷🇺</span><span>Русский</span></div>
-          <div class="lang-tile"><span>🇸🇦</span><span>العربية</span><span class="rtl-tag">RTL</span></div>
-          <div class="lang-tile"><span>🇵🇰</span><span>اردو</span><span class="rtl-tag">RTL</span></div>
-          <div class="lang-tile"><span>🇮🇳</span><span>हिन्दी</span></div>
-          <div class="lang-tile"><span>🇺🇦</span><span>Українська</span></div>
-          <div class="lang-tile"><span>🇰🇪</span><span>Kiswahili</span></div>
-          <div class="lang-tile"><span>🇹🇷</span><span>Türkçe</span></div>
+          <div class="lang-tile"><span class="lang-code">IT</span><span>Italiano</span></div>
+          <div class="lang-tile"><span class="lang-code">EN</span><span>English</span></div>
+          <div class="lang-tile"><span class="lang-code">FR</span><span>Français</span></div>
+          <div class="lang-tile"><span class="lang-code">ES</span><span>Español</span></div>
+          <div class="lang-tile"><span class="lang-code">RO</span><span>Română</span></div>
+          <div class="lang-tile"><span class="lang-code">RU</span><span>Русский</span></div>
+          <div class="lang-tile"><span class="lang-code">AR</span><span>العربية</span><span class="rtl-tag">RTL</span></div>
+          <div class="lang-tile"><span class="lang-code">UR</span><span>اردو</span><span class="rtl-tag">RTL</span></div>
+          <div class="lang-tile"><span class="lang-code">HI</span><span>हिन्दी</span></div>
+          <div class="lang-tile"><span class="lang-code">UK</span><span>Українська</span></div>
+          <div class="lang-tile"><span class="lang-code">SW</span><span>Kiswahili</span></div>
+          <div class="lang-tile"><span class="lang-code">TR</span><span>Türkçe</span></div>
         </div>
 
         <div class="wa-card">
@@ -1463,7 +1617,7 @@
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">07 / 10</span>
       </div>
     </section>
@@ -1474,9 +1628,9 @@
 
       <div class="slide-pad">
         <div class="eyebrow"><i class="fa-solid fa-bell"></i> 07 • Tempo Reale &amp; Sicurezza</div>
-        <h2 class="slide-title">Notizie in tempo reale,<br>allerte push ed emergenze</h2>
+        <h2 class="slide-title">Notizie in tempo reale<br>ed emergenze H24</h2>
         <p class="slide-lead">
-          Oltre alla mappa, l'app integra una bacheca live del Coordinamento e una sezione dedicata alle chiamate d'emergenza H24.
+          Oltre alla mappa, l'app integra una bacheca aggiornata dal Coordinamento e una sezione dedicata alle chiamate d'emergenza.
         </p>
 
         <!-- News Mockup -->
@@ -1486,21 +1640,34 @@
             <span>Aggiornamenti dal Coordinamento</span>
           </div>
           <div style="font-size: 9.5px; opacity: 0.92; margin-top: 2px;">
-            Cambi orario, Piano Inverno / Emergenza Freddo e notifiche push sul telefono.
+            Avvisi in tempo reale su cambi orario, Piano Inverno / Emergenza Freddo o aperture straordinarie.
           </div>
         </div>
 
-        <div class="alert-card-mini">
+        <div class="alert-card-mini" style="margin-bottom: 8px;">
           <div style="height: 4px; background: #dc2626;"></div>
-          <div style="padding: 9px 11px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <span style="font-size:9px;font-weight:800;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;padding:2px 7px;border-radius:999px;">
-                <i class="fa-solid fa-triangle-exclamation"></i> Emergenza / Avviso
+          <div style="padding: 8px 11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+              <span style="font-size:8.5px;font-weight:800;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;padding:2px 7px;border-radius:999px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> Emergenza
               </span>
-              <span style="font-size:9px;color:var(--slate-400);font-weight:600;"><i class="fa-regular fa-clock"></i> Tempo reale</span>
+              <span style="font-size:8.5px;color:var(--slate-400);font-weight:600;"><i class="fa-regular fa-clock"></i> In sovraimpressione</span>
             </div>
-            <div style="font-size: 11.5px; font-weight: 800; color: var(--slate-900);">Piano Inverno / Apertura Straordinaria</div>
-            <div style="font-size: 10px; color: var(--slate-600); margin-top: 2px;">Rimando diretto alla scheda servizio collegata con avviso in sovraimpressione all'apertura.</div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--slate-900);">Piano Inverno / Apertura Straordinaria</div>
+            <div style="font-size: 9.5px; color: var(--slate-600); margin-top: 2px;">Gli avvisi urgenti compaiono subito all'apertura con rimando diretto alla scheda servizio collegata.</div>
+          </div>
+        </div>
+
+        <div class="alert-card-mini" style="border-color: #fde68a; margin-bottom: 10px;">
+          <div style="height: 4px; background: #f59e0b;"></div>
+          <div style="padding: 8px 11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+              <span style="font-size:8.5px;font-weight:800;background:#fffbeb;color:#b45309;border:1px solid #fde68a;padding:2px 7px;border-radius:999px;">
+                <i class="fa-solid fa-clock-rotate-left"></i> Variazione
+              </span>
+              <span style="font-size:8.5px;color:var(--slate-400);font-weight:600;">Scheda collegata →</span>
+            </div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--slate-900);">Cambi orario, chiusure o posti esauriti</div>
           </div>
         </div>
 
@@ -1515,7 +1682,7 @@
           </div>
         </div>
 
-        <div class="em-row">
+        <div class="em-row" style="margin-bottom: 0;">
           <div class="em-num-card">
             <div class="em-num-badge" style="background:#fef2f2; color:#dc2626;">112</div>
             <div>
@@ -1550,49 +1717,54 @@
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">08 / 10</span>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 09: PWA & RETE OPERATORI ==================== -->
+    <!-- ==================== SLIDE 09: PWA, EVOLUZIONE & RETE ==================== -->
     <section class="slide">
       <div class="top-bar-accent"></div>
       <div class="bg-blob-bl"></div>
 
       <div class="slide-pad">
-        <div class="eyebrow"><i class="fa-solid fa-network-wired"></i> 08 • Tecnologia &amp; Rete</div>
-        <h2 class="slide-title">Leggera come un'app,<br>gestita dalla rete locale</h2>
+        <div class="eyebrow"><i class="fa-solid fa-network-wired"></i> 08 • Tecnologia, Rete &amp; Futuro</div>
+        <h2 class="slide-title">Leggera come un'app,<br>viva e in continua crescita</h2>
         <p class="slide-lead">
-          Costruita come <strong>Progressive Web App (PWA)</strong>: si apre da qualsiasi link senza passare dagli store e resta consultabile anche senza internet.
+          Costruita come <strong>Progressive Web App (PWA)</strong>: si apre da un link senza passare dagli store e resta consultabile anche offline.
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-          <div class="card" style="padding: 10px 11px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px;">
+          <div class="card" style="padding: 11px 11px;">
             <div style="color: var(--brand-600); font-size: 16px; margin-bottom: 4px;"><i class="fa-solid fa-mobile-screen-button"></i></div>
             <div style="font-size: 11px; font-weight: 800; color: var(--slate-900); margin-bottom: 2px;">Installabile in 1 tap</div>
-            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">Funziona su Android, iPhone (Safari) e PC a schermo intero, occupando pochissimo spazio.</div>
+            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">Funziona su Android, iPhone e PC a schermo intero, occupando pochissimo spazio.</div>
           </div>
-          <div class="card" style="padding: 10px 11px;">
+          <div class="card" style="padding: 11px 11px;">
             <div style="color: var(--brand-600); font-size: 16px; margin-bottom: 4px;"><i class="fa-solid fa-wifi"></i></div>
             <div style="font-size: 11px; font-weight: 800; color: var(--slate-900); margin-bottom: 2px;">Modalità Offline</div>
-            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">Una volta salvata sul telefono, l'interfaccia e le informazioni restano consultabili anche senza rete.</div>
+            <div style="font-size: 9.5px; color: var(--slate-600); line-height: 1.35;">Una volta salvata sul telefono, le informazioni restano consultabili anche senza rete.</div>
           </div>
         </div>
 
-        <div class="card-emerald" style="padding: 11px 13px; margin-bottom: 10px;">
+        <div class="card-emerald" style="padding: 12px 13px; margin-bottom: 10px;">
           <div style="display:flex; align-items:center; gap: 7px; font-size: 11.5px; font-weight: 800; color: var(--brand-900); margin-bottom: 4px;">
-            <i class="fa-solid fa-sliders" style="color: var(--brand-700);"></i>
-            <span>Pannello Operatori &amp; Traduzione Automatica</span>
+            <i class="fa-solid fa-seedling" style="color: var(--brand-700);"></i>
+            <span>Uno strumento vivo, sempre migliorabile</span>
           </div>
-          <p style="font-size: 10px; color: var(--brand-900); line-height: 1.4;">
-            Gli operatori autorizzati gestiscono schede, Smart Tags e notizie tramite <strong>16 template rapidi</strong> (chiusure, spostamenti sede, raccolta urgente, posti esauriti) tradotti automaticamente in tutte le 12 lingue.
+          <p style="font-size: 10px; color: var(--brand-900); line-height: 1.42; margin-bottom: 6px;">
+            La piattaforma ha una <strong>gestione centralizzata</strong> per garantire dati verificati e aggiornamenti ordinati, ed è progettata per evolvere nel tempo secondo i bisogni reali del territorio.
           </p>
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            <span class="mini-chip" style="background:#fff; border-color:var(--brand-200); color:var(--brand-800);">+ Nuovi servizi</span>
+            <span class="mini-chip" style="background:#fff; border-color:var(--brand-200); color:var(--brand-800);">+ Nuove funzioni</span>
+            <span class="mini-chip" style="background:#fff; border-color:var(--brand-200); color:var(--brand-800);">+ Nuove lingue</span>
+          </div>
         </div>
 
         <div class="card" style="padding: 11px 13px; margin-top: auto;">
-          <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500);">
-            Realtà ed Enti della Rete
+          <div style="font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500); margin-bottom: 2px;">
+            Realtà ed Enti mappati nella Rete
           </div>
           <div class="org-wrap">
             <span class="org-pill"><span class="dot"></span>Coordinamento Vicini di Strada</span>
@@ -1612,7 +1784,7 @@
       </div>
 
       <div class="slide-footer">
-        <span class="brand-mini"><i class="fa-solid fa-hands-holding-circle"></i> Vicini di Strada Como</span>
+        <span class="brand-mini"><i class="fa-solid fa-map-location-dot"></i> Mappa dell'Accoglienza • Como</span>
         <span class="page-pill">09 / 10</span>
       </div>
     </section>
@@ -1621,44 +1793,73 @@
     <section class="slide slide-cover">
       <div class="cover-glow-1"></div>
       <div class="cover-glow-2"></div>
-      <div class="cover-grid-pattern"></div>
 
-      <div class="slide-pad" style="padding: 26px 24px 22px; text-align: center; align-items: center;">
-        <div class="cover-top-badge" style="margin: 0 auto 14px;">
+      <svg class="cover-map-bg" viewBox="0 0 431 767" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <g stroke="rgba(255, 255, 255, 0.055)" stroke-width="1">
+          <path d="M-10 95 L165 78 L310 105 L445 86"/>
+          <path d="M55 575 L195 562 L212 690 L70 702 Z"/>
+          <path d="M125 568 L142 696"/>
+          <path d="M62 630 L204 618"/>
+          <path d="M210 620 L355 605 L445 624"/>
+          <path d="M310 540 L335 715"/>
+        </g>
+        <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="2.4" stroke-linecap="round">
+          <path d="M-15 602 C85 588, 175 578, 265 576 C335 574, 395 588, 450 578"/>
+          <path d="M235 510 C248 600, 260 685, 275 775"/>
+        </g>
+        <!-- Service pins (Cibo & Salute) -->
+        <g transform="translate(325, 588)">
+          <path d="M0 0 C-8.5 0 -14 6.2 -14 14 C-14 23.8 0 36 0 36 C0 36 14 23.8 14 14 C14 6.2 8.5 0 0 0 Z" fill="rgba(127, 232, 181, 0.22)" stroke="rgba(217, 251, 232, 0.42)" stroke-width="1.1"/>
+          <path d="M-1.5 9 H1.5 V12.5 H5 V15.5 H1.5 V19 H-1.5 V15.5 H-5 V12.5 H-1.5 Z" fill="#d9fbe8"/>
+        </g>
+        <g transform="translate(108, 606)">
+          <path d="M0 0 C-8 0 -13.5 5.8 -13.5 13.2 C-13.5 22.5 0 34 0 34 C0 34 13.5 22.5 13.5 13.2 C13.5 5.8 8 0 0 0 Z" fill="rgba(76, 213, 150, 0.20)" stroke="rgba(217, 251, 232, 0.40)" stroke-width="1.1"/>
+          <g stroke="#d9fbe8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M-6 17.5 L-6 10.5 M6 17.5 L6 13.5 M-6 15.2 L6 15.2"/>
+            <path d="M-3.5 15.2 L-3.5 13 C-3.5 12 -0.5 12 -0.5 13 L-0.5 15.2"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="slide-pad" style="padding: 24px 24px 20px; text-align: center; align-items: center;">
+        <div class="cover-top-badge" style="margin: 0 auto 12px;">
           <i class="fa-solid fa-qrcode" style="color: var(--brand-300);"></i>
           <span>Provala e Condividila Ora</span>
         </div>
 
-        <h2 style="font-size: 26px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 8px;">
+        <h2 style="font-size: 25px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 7px;">
           Un piccolo gesto,<br>un orientamento concreto
         </h2>
-        <p style="font-size: 12px; color: rgba(240,253,247,0.86); line-height: 1.45; max-width: 92%;">
-          Inquadra il QR code con la fotocamera o apri il link per consultare i servizi di Como e salvare l'app sul tuo smartphone.
+        <p style="font-size: 11.5px; color: rgba(240,253,247,0.88); line-height: 1.44; max-width: 94%;">
+          Inquadra il QR code con la fotocamera oppure tocca il pulsante qui sotto per aprire subito la Mappa dell'Accoglienza.
         </p>
 
-        <div class="qr-card" style="width: 100%;">
-          <div class="qr-box">
-            <!-- QR_SVG_PLACEHOLDER -->
+        <div class="qr-card" style="width: 100%; margin: 13px 0; padding: 15px 15px 14px;">
+          <div class="qr-box" style="width: 142px; height: 142px; margin: 0 auto 8px; padding: 9px;">
+            <svg style="width:100%;height:100%;display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h35v35H0z"/><path stroke="#124d35" d="M1 1.5h7m2 0h1m2 0h2m3 0h7m2 0h7M1 2.5h1m5 0h1m4 0h5m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m5 0h5m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h4m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m2 0h6m3 0h1m5 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m6 0h1m3 0h1m1 0h1m1 0h1M1 9.5h1m1 0h5m3 0h1m2 0h3m1 0h2m3 0h3m1 0h5M2 10.5h3m1 0h1m2 0h2m1 0h2m3 0h5m2 0h1m2 0h2m1 0h4M1 11.5h9m2 0h2m2 0h2m3 0h3m2 0h2m1 0h1m1 0h2M1 12.5h6m2 0h1m2 0h1m2 0h3m2 0h3m6 0h5M2 13.5h2m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2M1 14.5h1m2 0h1m1 0h1m2 0h1m5 0h7m2 0h1m2 0h1m3 0h3M1 15.5h4m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m2 0h2m3 0h2M2 16.5h4m2 0h1m3 0h4m1 0h1m1 0h1m2 0h7m1 0h2M1 17.5h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h2m4 0h1m1 0h2m1 0h2m3 0h1M2 18.5h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h5m2 0h1m2 0h2m1 0h2m1 0h1M2 19.5h1m1 0h1m1 0h3m1 0h3m1 0h3m1 0h1m3 0h1m2 0h2m1 0h2m1 0h1M1 20.5h1m1 0h1m1 0h2m2 0h2m3 0h1m1 0h1m3 0h1m1 0h5m1 0h6M1 21.5h3m2 0h4m1 0h2m1 0h2m1 0h3m3 0h1m1 0h2m1 0h3m1 0h2M1 22.5h5m3 0h1m1 0h3m1 0h2m2 0h4m1 0h1m2 0h1m2 0h1m2 0h1M1 23.5h1m1 0h2m1 0h2m3 0h2m2 0h4m7 0h3m1 0h1m1 0h1M1 24.5h1m1 0h4m1 0h1m2 0h3m1 0h2m3 0h1m1 0h4m4 0h2M1 25.5h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h6m2 0h1M9 26.5h1m1 0h2m2 0h1m1 0h6m1 0h2m3 0h1m1 0h1m1 0h1M1 27.5h7m3 0h6m1 0h1m3 0h4m1 0h1m1 0h1m1 0h2M1 28.5h1m5 0h1m1 0h3m1 0h2m1 0h2m2 0h1m1 0h4m3 0h4M1 29.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h6m2 0h1M1 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h7m1 0h1m1 0h1m2 0h1m1 0h3M1 31.5h1m1 0h3m1 0h1m1 0h3m1 0h1m5 0h1m2 0h1m1 0h1m2 0h2M1 32.5h1m5 0h1m2 0h1m6 0h1m2 0h4m5 0h3M1 33.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m1 0h1m1 0h1m1 0h1"/></svg>
           </div>
-          <div style="font-size: 12px; font-weight: 800; color: var(--slate-900); margin-bottom: 6px;">
-            Vicini di Strada Como — Mappa Servizi
-          </div>
-          <div class="url-pill">
+
+          <a href="https://lorenzocarbone.github.io/portaleaccoglienzacomo/" target="_blank" class="cta-open-btn">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>Apri subito la Mappa Online</span>
+          </a>
+
+          <a href="https://lorenzocarbone.github.io/portaleaccoglienzacomo/" target="_blank" class="url-pill">
             https://lorenzocarbone.github.io/portaleaccoglienzacomo/
-          </div>
+          </a>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 2px;">
-          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px 6px;">
-            <div style="font-size: 16px; margin-bottom: 3px;">📱</div>
+          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 9px 6px;">
+            <div style="font-size: 15px; margin-bottom: 3px;">📱</div>
             <div style="font-size: 9.5px; font-weight: 700;">Apri da browser</div>
           </div>
-          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px 6px;">
-            <div style="font-size: 16px; margin-bottom: 3px;">⬇️</div>
+          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 9px 6px;">
+            <div style="font-size: 15px; margin-bottom: 3px;">⬇️</div>
             <div style="font-size: 9.5px; font-weight: 700;">Installa su Home</div>
           </div>
-          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px 6px;">
-            <div style="font-size: 16px; margin-bottom: 3px;">💬</div>
+          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 9px 6px;">
+            <div style="font-size: 15px; margin-bottom: 3px;">💬</div>
             <div style="font-size: 9.5px; font-weight: 700;">Invia su WhatsApp</div>
           </div>
         </div>

@@ -16,48 +16,44 @@
           {{ getCategoryIcon(service.category) }}
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        <div
-          class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-slate-800 shadow flex items-center gap-1.5"
-          :class="{'right-3 left-auto': isRTL}"
-        >
-          <span>{{ getCategoryIcon(service.category) }}</span>
-          <span>{{ t(getCategoryLabelKey(service.category)) }}</span>
+        <div class="absolute top-3 inset-x-3 flex items-start justify-between gap-2">
+          <div class="bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-slate-800 shadow flex items-center gap-1.5 min-w-0 max-w-[65%]">
+            <span class="shrink-0">{{ getCategoryIcon(service.category) }}</span>
+            <span class="truncate">{{ t(getCategoryLabelKey(service.category)) }}</span>
+          </div>
+          <div
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow flex items-center gap-1.5 backdrop-blur-md shrink-0"
+            :class="service.status === 'active' ? 'bg-emerald-500 text-white' : service.status === 'notice' ? 'bg-amber-500 text-white' : 'bg-red-600 text-white'"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0" :class="service.status === 'suspended' ? '' : 'animate-ping'"></span>
+            <span class="whitespace-nowrap">{{ service.status === 'active' ? t('status_active') : (service.status === 'notice' ? t('status_notice') : t('status_suspended')) }}</span>
+          </div>
         </div>
-        <div
-          class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold shadow flex items-center gap-1.5 backdrop-blur-md"
-          :class="[
-            service.status === 'active' ? 'bg-emerald-500 text-white' : service.status === 'notice' ? 'bg-amber-500 text-white' : 'bg-red-600 text-white',
-            {'left-3 right-auto': isRTL}
-          ]"
-        >
-          <span class="w-1.5 h-1.5 rounded-full bg-white" :class="service.status === 'suspended' ? '' : 'animate-ping'"></span>
-          <span>{{ service.status === 'active' ? t('status_active') : (service.status === 'notice' ? t('status_notice') : t('status_suspended')) }}</span>
-        </div>
-        <div class="absolute bottom-3 left-3 right-3 text-white">
-          <span class="text-[11px] uppercase tracking-wider font-semibold text-brand-200 block drop-shadow">{{ service.organization }}</span>
-          <h4 class="text-lg font-bold leading-tight drop-shadow-md mt-0.5">{{ translateField(service, 'name') }}</h4>
+        <div class="absolute bottom-3 left-3 right-3 text-white min-w-0">
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-brand-200 block drop-shadow truncate">{{ service.organization }}</span>
+          <h4 class="text-lg font-bold leading-tight drop-shadow-md mt-0.5 break-words">{{ translateField(service, 'name') }}</h4>
         </div>
       </div>
 
-      <div class="p-5 space-y-3.5">
+      <div class="p-5 space-y-3.5 min-w-0">
         <!-- Indirizzo -->
-        <div class="flex items-center gap-2.5 text-slate-800 text-sm bg-brand-50/70 p-3 rounded-xl border border-brand-100">
+        <div class="flex items-center gap-2.5 text-slate-800 text-sm bg-brand-50/70 p-3 rounded-xl border border-brand-100 min-w-0">
           <i class="fa-solid fa-location-dot text-brand-600 text-base shrink-0"></i>
-          <span class="font-bold tracking-wide text-brand-900 leading-tight">{{ service.address }}</span>
+          <span class="font-bold tracking-wide text-brand-900 leading-tight break-words min-w-0">{{ service.address }}</span>
         </div>
 
         <!-- Info / Orari Temporanei -->
-        <div v-if="hasTempInfo(service)" class="bg-amber-100 border border-amber-300 rounded-xl p-3 text-sm text-amber-900 shadow-sm flex items-start gap-2.5">
+        <div v-if="hasTempInfo(service)" class="bg-amber-100 border border-amber-300 rounded-xl p-3 text-sm text-amber-900 shadow-sm flex items-start gap-2.5 min-w-0">
           <i class="fa-solid fa-clock-rotate-left mt-[3px] shrink-0 text-amber-600"></i>
-          <div>
+          <div class="min-w-0 flex-1">
             <span class="font-bold text-[10px] uppercase tracking-wider block text-amber-700 mb-0.5">{{ t('temp_info_label') }}</span>
-            <span class="font-semibold whitespace-pre-line leading-snug">{{ translateField(service, 'temp_info') }}</span>
+            <span class="font-semibold whitespace-pre-line leading-snug break-words">{{ translateField(service, 'temp_info') }}</span>
           </div>
         </div>
 
         <!-- Descrizione -->
-        <div>
-          <p class="text-slate-600 text-sm leading-relaxed whitespace-pre-line" v-html="translateField(service, 'description')"></p>
+        <div class="min-w-0">
+          <p class="text-slate-600 text-sm leading-relaxed whitespace-pre-line break-words" v-html="translateField(service, 'description')"></p>
         </div>
 
         <!-- SEZIONE 1: MODALITÀ DI ACCESSO (Sempre visibile e ben differenziata) -->
@@ -74,7 +70,7 @@
             <i :class="accessDisplay.icon"></i>
           </div>
           <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
               <span class="text-[10px] uppercase tracking-wider font-bold leading-none opacity-75">
                 {{ t('access_label') }}
               </span>
@@ -82,17 +78,17 @@
                 v-if="accessDisplay.showPortaApertaLink"
                 type="button"
                 @click="$emit('go-to-porta-aperta')"
-                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 hover:bg-white border shadow-2xs transition active:scale-95 cursor-pointer shrink-0"
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 hover:bg-white border shadow-2xs transition active:scale-95 cursor-pointer shrink-0 max-w-full"
                 :class="accessDisplay.linkClass"
               >
-                <span>{{ t('go_to_porta_aperta') }}</span>
-                <i class="fa-solid fa-arrow-right text-[9px]" :class="{'rtl-flip': isRTL}"></i>
+                <span class="truncate">{{ t('go_to_porta_aperta') }}</span>
+                <i class="fa-solid fa-arrow-right text-[9px] shrink-0" :class="{'rtl-flip': isRTL}"></i>
               </button>
             </div>
-            <span class="text-xs sm:text-[13px] font-bold block leading-snug">
+            <span class="text-xs sm:text-[13px] font-bold block leading-snug break-words">
               {{ accessDisplay.title }}
             </span>
-            <p v-if="accessDisplay.note" class="text-xs leading-relaxed mt-0.5 opacity-90">
+            <p v-if="accessDisplay.note" class="text-xs leading-relaxed mt-0.5 opacity-90 break-words">
               {{ accessDisplay.note }}
             </p>
           </div>
@@ -102,15 +98,15 @@
         <!-- Caso A: Servizio Continuativo H24, Orario personalizzato/periodico o Solo su Appuntamento -->
         <div
           v-if="parsedHours.mode === 'continuous' || (parsedHours.mode === 'custom' && customHoursDisplay) || (parsedHours.mode === 'appointment' && scheduleRows.length === 0)"
-          class="rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
+          class="rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs min-w-0"
         >
           <div class="flex items-center gap-2 font-bold text-slate-700 shrink-0">
             <i class="fa-regular fa-clock text-brand-600 text-sm"></i>
             <span>{{ t('hours_label') }}</span>
           </div>
           <span
-            class="px-2.5 py-1 rounded-xl text-[11px] font-bold border text-right leading-snug"
-            :class="parsedHours.mode === 'continuous' ? 'bg-emerald-50 text-emerald-700 border-emerald-200 shrink-0 rounded-full' : (parsedHours.mode === 'custom' ? 'bg-brand-50 text-brand-800 border-brand-200' : 'bg-amber-50 text-amber-800 border-amber-200 shrink-0 rounded-full')"
+            class="px-2.5 py-1 rounded-xl text-[11px] font-bold border leading-snug break-words max-w-full"
+            :class="parsedHours.mode === 'continuous' ? 'bg-emerald-50 text-emerald-700 border-emerald-200 rounded-full' : (parsedHours.mode === 'custom' ? 'bg-brand-50 text-brand-800 border-brand-200' : 'bg-amber-50 text-amber-800 border-amber-200 rounded-full')"
           >
             {{ parsedHours.mode === 'continuous' ? t('hours_continuous') : (parsedHours.mode === 'custom' ? customHoursDisplay : t('hours_by_appointment')) }}
           </span>
@@ -259,22 +255,22 @@
       </div>
     </div>
 
-    <div class="p-5 pt-0 grid grid-cols-3 gap-2 sm:gap-3">
+    <div class="p-5 pt-0 grid grid-cols-3 gap-2 sm:gap-2.5 min-w-0">
       <!-- Tasto Contatti -->
       <button
         :data-tour="isFirstCard ? 'first-card-contact' : null"
         @click="$emit('open-contact', service)"
         :title="t('btn_contact')"
-        class="w-full h-full bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
+        class="w-full h-full min-w-0 overflow-hidden bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
       >
-        <i class="fa-solid fa-address-book text-xl sm:text-lg sm:text-brand-600 shrink-0"></i>
-        <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_contact') }}</span>
+        <i class="fa-solid fa-address-book text-lg sm:text-xl sm:text-brand-600 shrink-0"></i>
+        <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate w-full text-center">{{ t('btn_contact') }}</span>
       </button>
 
       <!-- Tasti GPS + Condividi -->
       <div
         :data-tour="isFirstCard ? 'first-card-gps-share' : null"
-        class="col-span-2 grid grid-cols-2 gap-2 sm:gap-3"
+        class="col-span-2 grid grid-cols-2 gap-2 sm:gap-2.5 min-w-0"
       >
         <!-- Tasto GPS / Direzioni -->
         <a
@@ -282,20 +278,20 @@
           target="_blank"
           rel="noopener noreferrer"
           :title="t('btn_directions')"
-          class="w-full h-full bg-brand-600 hover:bg-brand-700 text-white sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 shadow-md shadow-brand-500/30 hover:shadow-lg"
+          class="w-full h-full min-w-0 overflow-hidden bg-brand-600 hover:bg-brand-700 text-white sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 transition active:scale-95 shadow-md shadow-brand-500/30 hover:shadow-lg"
         >
-          <i class="fa-solid fa-diamond-turn-right text-xl sm:text-lg shrink-0"></i>
-          <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_directions') }}</span>
+          <i class="fa-solid fa-diamond-turn-right text-lg sm:text-xl shrink-0"></i>
+          <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate w-full text-center">{{ t('btn_directions') }}</span>
         </a>
 
         <!-- Tasto Condividi -->
         <button
           @click="$emit('open-share', service)"
           :title="t('btn_share')"
-          class="w-full h-full bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col xl:flex-row items-center justify-center gap-1.5 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
+          class="w-full h-full min-w-0 overflow-hidden bg-slate-100 hover:bg-slate-200 text-brand-600 sm:text-slate-800 sm:font-semibold py-3 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 transition active:scale-95 border border-slate-200/80 shadow-sm sm:shadow-none hover:shadow cursor-pointer"
         >
-          <i class="fa-solid fa-share-nodes text-xl sm:text-lg sm:text-brand-600 shrink-0"></i>
-          <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate">{{ t('btn_share') }}</span>
+          <i class="fa-solid fa-share-nodes text-lg sm:text-xl sm:text-brand-600 shrink-0"></i>
+          <span class="text-[11px] sm:text-xs font-medium sm:font-semibold leading-tight truncate w-full text-center">{{ t('btn_share') }}</span>
         </button>
       </div>
     </div>

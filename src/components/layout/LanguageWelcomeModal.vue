@@ -108,8 +108,10 @@ const suggestedLabel = computed(() => {
     uk: 'Мова вашого пристрою',
     ar: 'لغة جهازك المكتشفة',
     ur: 'آپ کے آلے کی زبان',
+    fa: 'زبان شناسایی‌شده دستگاه شما',
     hi: 'आपके डिवाइस की भाषा',
     sw: 'Lugha iliyotambuliwa kwenye kifaa',
+    so: 'Luqadda qalabkaaga la ogaaday',
     tr: 'Cihazınızda algılanan dil'
   }
   return map[suggestedCode.value] || 'Suggested'

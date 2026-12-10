@@ -1,4 +1,4 @@
-name: Deploy Vite PWA to GitHub Pages
+name: Deploy Vite PWA to GitHub Pages & OVH Branch
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Vite App
+      - name: Build Vite App (GitHub Pages)
         run: npm run build
 
       - name: Upload Pages artifact
@@ -44,3 +44,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  build-ovh-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Vite App (OVH /mappaservizi/)
+        env:
+          VITE_BASE_PATH: /mappaservizi/
+        run: npm run build
+
+      - name: Publish dist to ovh-deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: ovh-deploy
+          publish_dir: ./dist
+          force_orphan: true
+          enable_jekyll: false

@@ -14,8 +14,10 @@ import tr from '../locales/tr.json'
 import ro from '../locales/ro.json'
 import ru from '../locales/ru.json'
 import uk from '../locales/uk.json'
+import fa from '../locales/fa.json'
+import so from '../locales/so.json'
 
-const locales = { it, en, fr, es, ro, ru, ar, ur, hi, uk, sw, tr }
+const locales = { it, en, fr, es, ro, ru, ar, ur, fa, hi, uk, sw, so, tr }
 
 const hasSavedLanguage = ref(Boolean(localStorage.getItem('vicini_lang')))
 const currentLangCode = ref(localStorage.getItem('vicini_lang') || 'it')

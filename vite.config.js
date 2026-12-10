@@ -2,8 +2,10 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const basePath = process.env.VITE_BASE_PATH || '/portaleaccoglienzacomo/'
+
 export default defineConfig({
-  base: '/portaleaccoglienzacomo/',
+  base: basePath,
   plugins: [
     vue(),
     VitePWA({
@@ -11,7 +13,7 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'alert-emergency.png'],
       manifest: {
-        id: '/portaleaccoglienzacomo/',
+        id: basePath,
         name: 'Vicini di Strada Como',
         short_name: 'ViciniDiStrada',
         description: 'Mappa interattiva dei servizi per la grave marginalità a Como',
@@ -19,8 +21,8 @@ export default defineConfig({
         background_color: '#f8fafc',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/portaleaccoglienzacomo/?source=pwa',
-        scope: '/portaleaccoglienzacomo/',
+        start_url: `${basePath}?source=pwa`,
+        scope: basePath,
         lang: 'it',
         icons: [
           {

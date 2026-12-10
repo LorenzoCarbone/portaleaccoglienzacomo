@@ -39,6 +39,11 @@
     "flag": "🇵🇰",
     "rtl": true
   },
+  "fa": {
+    "name": "فارسی (Farsi)",
+    "flag": "🇮🇷",
+    "rtl": true
+  },
   "hi": {
     "name": "हिन्दी (Indiano)",
     "flag": "🇮🇳",
@@ -52,6 +57,11 @@
   "sw": {
     "name": "Kiswahili",
     "flag": "🇰🇪",
+    "rtl": false
+  },
+  "so": {
+    "name": "Soomaali",
+    "flag": "🇸🇴",
     "rtl": false
   },
   "tr": {
