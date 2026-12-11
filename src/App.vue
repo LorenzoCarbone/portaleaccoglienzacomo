@@ -85,7 +85,7 @@
         </div>
 
         <div v-if="filteredServices.length === 0" class="text-center py-16 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-          <span class="text-6xl block mb-4">🔍</span>
+          <span class="text-6xl block mb-4"><NotoEmoji emoji="🔍" /></span>
           <h4 class="font-bold text-slate-700 text-lg mb-1">{{ t('no_results_title') }}</h4>
           <p class="text-sm text-slate-500 max-w-sm mx-auto mb-6">{{ t('no_results_sub') }}</p>
           <button
@@ -365,6 +365,7 @@ import LanguageWelcomeModal from './components/layout/LanguageWelcomeModal.vue'
 import GuidedTourModal from './components/layout/GuidedTourModal.vue'
 import AccessibilityModal from './components/layout/AccessibilityModal.vue'
 import MobileBottomNav from './components/layout/MobileBottomNav.vue'
+import NotoEmoji from './components/common/NotoEmoji.vue'
 
 // 1. i18n
 const {

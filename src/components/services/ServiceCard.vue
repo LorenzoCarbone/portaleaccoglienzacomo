@@ -13,12 +13,12 @@
           class="w-full h-full object-cover"
         >
         <div v-else class="w-full h-full bg-slate-200 flex items-center justify-center text-4xl opacity-50">
-          {{ getCategoryIcon(service.category) }}
+          <NotoEmoji :emoji="getCategoryIcon(service.category)" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
         <div class="absolute top-3 inset-x-3 flex items-start justify-between gap-2">
           <div class="bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-slate-800 shadow flex items-center gap-1.5 min-w-0 max-w-[65%]">
-            <span class="shrink-0">{{ getCategoryIcon(service.category) }}</span>
+            <span class="shrink-0"><NotoEmoji :emoji="getCategoryIcon(service.category)" /></span>
             <span class="truncate">{{ t(getCategoryLabelKey(service.category)) }}</span>
           </div>
           <div
@@ -301,6 +301,7 @@
 <script setup>
 import { computed } from 'vue'
 import { parseServiceHoursData, getStructuredScheduleRows } from '../../composables/useI18n'
+import NotoEmoji from '../common/NotoEmoji.vue'
 
 const props = defineProps({
   service: Object,

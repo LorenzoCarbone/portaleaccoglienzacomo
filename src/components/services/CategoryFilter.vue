@@ -17,7 +17,7 @@
         class="p-3.5 rounded-2xl border transition text-center flex flex-col items-center justify-center gap-1.5 min-h-[85px] min-w-0 overflow-hidden"
         :class="selectedCategory === 'all' ? 'bg-brand-600 border-brand-600 text-white font-bold shadow-md scale-[1.02]' : 'bg-white border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50/50'"
       >
-        <span class="text-2xl">🌍</span>
+        <span class="text-2xl"><NotoEmoji emoji="🌍" /></span>
         <span class="text-xs leading-tight break-words w-full">{{ t('cat_all') }}</span>
       </button>
 
@@ -28,7 +28,7 @@
           class="pt-5 pb-3 px-2.5 rounded-2xl border transition text-center flex flex-col items-center justify-center gap-1.5 min-h-[85px] min-w-0 relative overflow-hidden"
           :class="selectedCategory === cat.id ? 'bg-brand-600 border-brand-600 text-white font-bold shadow-md scale-[1.02]' : 'bg-white border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50/50'"
         >
-          <span class="text-2xl">{{ cat.icon }}</span>
+          <span class="text-2xl"><NotoEmoji :emoji="cat.icon" /></span>
           <span class="text-xs leading-tight break-words w-full">{{ t(cat.labelKey) }}</span>
           <span
             class="absolute top-2 right-2 w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center"
@@ -43,6 +43,8 @@
 </template>
 
 <script setup>
+import NotoEmoji from '../common/NotoEmoji.vue'
+
 defineProps({
   categories: Array,
   selectedCategory: String,

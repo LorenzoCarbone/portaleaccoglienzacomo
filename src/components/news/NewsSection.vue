@@ -3,7 +3,7 @@
     <!-- Hero Sezione Notizie -->
     <div class="bg-gradient-to-r from-amber-500 to-warm-600 rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-white shadow-md">
       <div class="flex items-center gap-2.5 sm:gap-3 mb-1.5">
-        <span class="text-2xl sm:text-3xl leading-none">📢</span>
+        <span class="text-2xl sm:text-3xl leading-none"><NotoEmoji emoji="📢" /></span>
         <h2 class="text-xl sm:text-3xl font-bold leading-tight">{{ t('news_page_title') }}</h2>
       </div>
       <p class="text-white/90 text-xs sm:text-base leading-relaxed max-w-xl">{{ t('news_page_sub') }}</p>
@@ -17,7 +17,7 @@
 
     <!-- Stato Vuoto -->
     <div v-else-if="newsList.length === 0" class="text-center py-14 bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-6 shadow-sm">
-      <span class="text-5xl block mb-3">📭</span>
+      <span class="text-5xl block mb-3"><NotoEmoji emoji="📭" /></span>
       <h4 class="font-bold text-slate-700 text-base sm:text-lg mb-1">{{ t('news_empty_title') }}</h4>
       <p class="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">{{ t('news_empty_sub') }}</p>
     </div>

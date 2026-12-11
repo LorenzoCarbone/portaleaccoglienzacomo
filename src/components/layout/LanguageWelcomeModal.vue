@@ -27,7 +27,7 @@
         class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-center justify-between gap-3 shrink-0"
       >
         <div class="flex items-center gap-3 min-w-0">
-          <span class="text-2xl flag-emoji shrink-0">{{ languages[suggestedCode].flag }}</span>
+          <NotoEmoji :emoji="languages[suggestedCode].flag" class="text-2xl shrink-0" />
           <div class="min-w-0">
             <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-700 block">
               {{ suggestedLabel }}
@@ -58,7 +58,7 @@
             ? 'bg-brand-50/70 border-brand-300 hover:bg-brand-100/70'
             : 'bg-slate-50 hover:bg-brand-50 border-slate-200 hover:border-brand-300'"
         >
-          <span class="text-2xl sm:text-3xl flag-emoji shrink-0">{{ lang.flag }}</span>
+          <NotoEmoji :emoji="lang.flag" class="text-2xl sm:text-3xl shrink-0" />
           <div class="min-w-0 flex-1">
             <span class="text-xs sm:text-sm font-bold text-slate-800 block truncate">
               {{ lang.name }}
@@ -75,6 +75,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import NotoEmoji from '../common/NotoEmoji.vue'
 
 const props = defineProps({
   isOpen: Boolean,
