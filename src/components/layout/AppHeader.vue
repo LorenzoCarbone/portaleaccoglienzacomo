@@ -1,18 +1,13 @@
 <template>
   <header class="bg-brand-900 text-white shadow-lg sticky top-0 z-50 rounded-b-2xl md:rounded-b-3xl">
     <div class="max-w-[1600px] w-full mx-auto px-2.5 sm:px-5 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3 md:border-b md:border-brand-700/50">
-      <!-- Icona e Titolo Proporzionato -->
-      <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0" :class="{'space-x-reverse': isRTL}">
-        <div
-          class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 flex items-center justify-center font-bold text-lg sm:text-xl backdrop-blur-sm text-emerald-300 shrink-0 shadow-inner border border-white/15"
-        >
-          <i class="fa-solid fa-hands-holding-circle"></i>
-        </div>
-        <div class="hidden sm:flex min-w-0 flex-col justify-center">
-          <h1 class="font-extrabold sm:text-xl md:text-2xl leading-[1.15] tracking-wide text-white">
+      <!-- Titolo in alto a sinistra (visibile anche su mobile) -->
+      <div class="flex items-center min-w-0" :class="{'space-x-reverse': isRTL}">
+        <div class="flex min-w-0 flex-col justify-center">
+          <h1 class="font-extrabold text-[13px] sm:text-xl md:text-2xl leading-tight tracking-wide text-white truncate">
             VICINI DI STRADA
           </h1>
-          <p class="text-xs text-brand-200 font-medium truncate leading-tight mt-0.5">
+          <p class="hidden sm:block text-xs text-brand-200 font-medium truncate leading-tight mt-0.5">
             {{ t('header_subtitle') }}
           </p>
         </div>

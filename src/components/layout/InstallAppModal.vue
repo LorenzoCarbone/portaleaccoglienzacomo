@@ -10,8 +10,8 @@
       <!-- Header modale -->
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-brand-900 text-emerald-400 flex items-center justify-center text-2xl font-bold shadow-md shadow-brand-900/20">
-            <i class="fa-solid fa-hands-holding-circle"></i>
+          <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1 shadow-md overflow-hidden shrink-0">
+            <img src="https://www.vicinidistrada.it/wp-content/uploads/ViciniDiStrada_Rett.jpg" alt="Vicini di Strada" class="w-full h-full object-contain">
           </div>
           <div>
             <h3 class="font-bold text-slate-900 text-base leading-tight">Vicini di Strada</h3>
