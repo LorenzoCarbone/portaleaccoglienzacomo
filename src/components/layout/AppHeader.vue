@@ -1,5 +1,5 @@
 <template>
-  <header class="bg-white/95 backdrop-blur-md text-slate-800 sticky top-0 z-50 border-b border-brand-200/80 md:border-b-0 shadow-[0_4px_20px_-4px_rgba(18,77,53,0.12)] rounded-b-2xl md:rounded-b-3xl">
+  <header class="bg-white text-slate-800 sticky top-0 z-50 border-b-[3px] border-brand-700 md:border-b-0 shadow-[0_4px_20px_-4px_rgba(18,77,53,0.12)] rounded-b-2xl md:rounded-b-3xl">
     <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4">
       <!-- Logo e Titolo Proporzionato -->
       <div class="flex items-center gap-3 min-w-0" :class="{'space-x-reverse': isRTL}">
@@ -7,7 +7,7 @@
           v-if="!logoLoadError"
           src="https://www.vicinidistrada.it/wp-content/uploads/ViciniDiStrada_Rett.jpg"
           alt="Vicini di Strada"
-          class="h-10 sm:h-12 w-auto max-w-[62px] sm:max-w-[76px] object-contain shrink-0"
+          class="h-10 sm:h-12 w-auto max-w-[62px] sm:max-w-[76px] object-contain shrink-0 mix-blend-multiply"
           @error="logoLoadError = true"
         >
         <div
