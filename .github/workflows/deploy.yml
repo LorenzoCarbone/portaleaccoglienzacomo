@@ -60,9 +60,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Vite App (OVH /mappaservizi/)
+      - name: Build Vite App (OVH root subdomain)
         env:
-          VITE_BASE_PATH: /mappaservizi/
+          VITE_BASE_PATH: /
         run: npm run build
 
       - name: Publish dist to ovh-deploy branch
