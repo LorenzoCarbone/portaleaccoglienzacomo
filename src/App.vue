@@ -22,7 +22,7 @@
     />
 
     <!-- Tab 1: Esplora Servizi -->
-    <main v-if="activeTab === 'services'" class="max-w-[1600px] w-full mx-auto px-2 sm:px-4 lg:px-8 py-4 sm:py-6 space-y-6 animate-fadeIn">
+    <main v-if="activeTab === 'services'" class="max-w-[1600px] w-full mx-auto px-2.5 sm:px-4 lg:px-8 py-3 sm:py-6 space-y-4 sm:space-y-6 animate-fadeIn">
       <!-- Search & Banner -->
       <SearchBar
         data-tour="search-area"
@@ -807,7 +807,7 @@ onMounted(() => {
 
 <style>
 html {
-  font-size: 15px;
+  font-size: 14px;
 }
 @media (min-width: 640px) {
   html {

@@ -1,12 +1,12 @@
 <template>
-  <div class="bg-gradient-to-r from-brand-700 to-brand-900 rounded-3xl p-6 sm:p-8 text-white shadow-md relative">
-    <div class="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none z-0">
+  <div class="bg-gradient-to-r from-brand-700 to-brand-900 rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-white shadow-md relative">
+    <div class="absolute inset-0 overflow-hidden rounded-2xl sm:rounded-3xl pointer-events-none z-0">
       <i class="fa-solid fa-map-location-dot absolute -bottom-6 -right-6 text-9xl text-white/10"></i>
     </div>
 
     <div class="relative z-10 max-w-2xl">
-      <h2 class="text-2xl sm:text-3xl font-bold mb-2">{{ t('welcome_title') }}</h2>
-      <p class="text-brand-100 text-sm sm:text-base mb-6">{{ t('welcome_sub') }}</p>
+      <h2 class="text-xl sm:text-3xl font-bold mb-1.5 sm:mb-2">{{ t('welcome_title') }}</h2>
+      <p class="text-brand-100 text-xs sm:text-base mb-3.5 sm:mb-6 leading-snug sm:leading-normal">{{ t('welcome_sub') }}</p>
 
       <div class="relative">
         <input
