@@ -21,7 +21,10 @@
           <i class="fa-solid fa-hands-holding-circle"></i>
         </div>
         <div class="min-w-0 flex flex-col justify-center">
-          <h1 class="font-extrabold text-[13px] xs:text-sm sm:text-xl md:text-2xl leading-[1.15] tracking-tight sm:tracking-wide text-white">
+          <h1 class="sm:hidden font-extrabold text-sm leading-tight tracking-tight text-white">
+            {{ t('header_mobile_title') }}
+          </h1>
+          <h1 class="hidden sm:block font-extrabold sm:text-xl md:text-2xl leading-[1.15] tracking-wide text-white">
             VICINI DI STRADA
           </h1>
           <p class="hidden sm:block text-xs text-brand-200 font-medium truncate leading-tight mt-0.5">

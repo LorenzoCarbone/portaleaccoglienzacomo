@@ -807,7 +807,7 @@ onMounted(() => {
 
 <style>
 html {
-  font-size: 18px;
+  font-size: 15px;
 }
 @media (min-width: 640px) {
   html {
