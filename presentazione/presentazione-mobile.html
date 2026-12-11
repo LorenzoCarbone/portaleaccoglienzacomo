@@ -793,18 +793,18 @@
     /* SLIDE 7: LANGUAGES */
     .lang-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
       margin-bottom: 11px;
     }
     .lang-tile {
       background: #ffffff;
       border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 7px 8px;
+      border-radius: 11px;
+      padding: 5.5px 9px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 10px;
       font-weight: 700;
       color: var(--slate-800);
@@ -1088,32 +1088,15 @@
       </svg>
 
       <div class="slide-pad" style="padding: 26px 24px 22px;">
-        <!-- Pure Typographic Coordination Credit (no app icon attached to Vicini di Strada) -->
-        <div class="cover-kicker-top">
+        <!-- Pure Typographic Coordination Credit -->
+        <div class="cover-kicker-top" style="margin-bottom: 34px;">
           <span>Coordinamento Vicini di Strada</span>
           <span style="color: var(--brand-300);">Como</span>
         </div>
 
-        <!-- App Icon clearly tied to the App "Mappa dell'Accoglienza" -->
-        <div class="cover-app-badge-row">
-          <div class="cover-logo-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24">
-              <defs>
-                <linearGradient id="orbGradCover" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#7fe8b5"/>
-                  <stop offset="100%" stop-color="#26b879"/>
-                </linearGradient>
-              </defs>
-              <g transform="translate(96, 128) scale(0.5)">
-                <path d="M320 0a128 128 0 1 1 0 256A128 128 0 1 1 320 0z" fill="url(#orbGradCover)"/>
-                <path d="M40 64c22.1 0 40 17.9 40 40l0 40 0 80 0 40.2c0 17 6.7 33.3 18.7 45.3l51.1 51.1c8.3 8.3 21.3 9.6 31 3.1c12.9-8.6 14.7-26.9 3.7-37.8l-15.2-15.2-32-32c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l32 32 15.2 15.2c0 0 0 0 0 0l25.3 25.3c21 21 32.8 49.5 32.8 79.2l0 78.9c0 26.5-21.5 48-48 48l-66.7 0c-17 0-33.3-6.7-45.3-18.7L28.1 393.4C10.1 375.4 0 351 0 325.5L0 224l0-64 0-56C0 81.9 17.9 64 40 64zm560 0c22.1 0 40 17.9 40 40l0 56 0 64 0 101.5c0 25.5-10.1 49.9-28.1 67.9L512 493.3c-12 12-28.3 18.7-45.3 18.7L400 512c-26.5 0-48-21.5-48-48l0-78.9c0-29.7 11.8-58.2 32.8-79.2l25.3-25.3c0 0 0 0 0 0l15.2-15.2 32-32c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-32 32-15.2 15.2c-11 11-9.2 29.2 3.7 37.8c9.7 6.5 22.7 5.2 31-3.1l51.1-51.1c12-12 18.7-28.3 18.7-45.3l0-40.2 0-80 0-40c0-22.1 17.9-40 40-40z" fill="#ffffff"/>
-              </g>
-            </svg>
-          </div>
-          <div>
-            <div class="cover-app-tag">App &amp; Portale Web</div>
-            <div class="cover-app-subtag">Strumento digitale cittadino</div>
-          </div>
+        <div class="cover-top-badge" style="margin-bottom: 14px;">
+          <i class="fa-solid fa-map-location-dot" style="color: var(--brand-300);"></i>
+          <span>App &amp; Portale Web • Strumento Cittadino</span>
         </div>
 
         <h1 class="cover-headline">Mappa<br>dell'Accoglienza</h1>
@@ -1144,7 +1127,7 @@
             <div class="cover-stat-lbl">Categorie Servizi</div>
           </div>
           <div style="border-left: 1px solid rgba(255,255,255,0.14); border-right: 1px solid rgba(255,255,255,0.14);">
-            <div class="cover-stat-val">12</div>
+            <div class="cover-stat-val">14</div>
             <div class="cover-stat-lbl">Lingue (+ RTL)</div>
           </div>
           <div>
@@ -1314,7 +1297,7 @@
                 Trovano subito mense, docce, dormitori, medici e sportelli in autonomia, leggendo nella propria lingua e avviando il navigatore GPS in un tocco.
               </p>
               <div class="persona-points">
-                <span class="mini-chip">12 lingue + RTL</span>
+                <span class="mini-chip">14 lingue + RTL</span>
                 <span class="mini-chip">Zero registrazione</span>
                 <span class="mini-chip">Funziona offline</span>
               </div>
@@ -1390,7 +1373,6 @@
         <div class="phone-frame">
           <div class="mock-header">
             <div class="mock-header-left">
-              <div class="mock-header-logo"><i class="fa-solid fa-hands-holding-circle"></i></div>
               <div>
                 <div style="font-size: 10px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.1;">VICINI DI STRADA</div>
                 <div style="font-size: 8px; color: var(--brand-200);">Coordinamento Servizi Como</div>
@@ -1404,7 +1386,7 @@
           </div>
 
           <div class="mock-hero">
-            <div style="font-size: 14px; font-weight: 800; line-height: 1.15;">Mappa dell'Accoglienza</div>
+            <div style="font-size: 14px; font-weight: 800; line-height: 1.15;">Mappa dei Servizi</div>
             <div style="font-size: 9.5px; color: var(--brand-100); margin-top: 2px;">Trova docce, mense, dormitori e sportelli a Como in tempo reale.</div>
             <div class="mock-search">
               <i class="fa-solid fa-magnifying-glass" style="color: var(--slate-400);"></i>
@@ -1561,16 +1543,16 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 07: 12 LINGUE & CONDIVISIONE ==================== -->
+    <!-- ==================== SLIDE 07: 14 LINGUE & CONDIVISIONE ==================== -->
     <section class="slide">
       <div class="top-bar-accent"></div>
       <div class="bg-blob-tr"></div>
 
       <div class="slide-pad">
         <div class="eyebrow"><i class="fa-solid fa-globe"></i> 06 • Inclusività &amp; Lingue</div>
-        <h2 class="slide-title">Parla 12 lingue e si<br>condivide nella lingua giusta</h2>
+        <h2 class="slide-title">Parla 14 lingue e si<br>condivide nella lingua giusta</h2>
         <p class="slide-lead">
-          Al primo accesso l'utente sceglie la propria lingua (con supporto completo <strong>RTL da destra a sinistra</strong> per Arabo e Urdu) e un <strong>Tour guidato</strong> interattivo.
+          Al primo accesso l'utente sceglie la propria lingua (con supporto completo <strong>RTL da destra a sinistra</strong> per Arabo, Urdu e Farsi) e un <strong>Tour guidato</strong> interattivo.
         </p>
 
         <div class="lang-grid">
@@ -1580,38 +1562,40 @@
           <div class="lang-tile"><span class="lang-code">ES</span><span>Español</span></div>
           <div class="lang-tile"><span class="lang-code">RO</span><span>Română</span></div>
           <div class="lang-tile"><span class="lang-code">RU</span><span>Русский</span></div>
-          <div class="lang-tile"><span class="lang-code">AR</span><span>العربية</span><span class="rtl-tag">RTL</span></div>
-          <div class="lang-tile"><span class="lang-code">UR</span><span>اردو</span><span class="rtl-tag">RTL</span></div>
-          <div class="lang-tile"><span class="lang-code">HI</span><span>हिन्दी</span></div>
+          <div class="lang-tile"><span class="lang-code">AR</span><span>العربية (Arabo)</span><span class="rtl-tag">RTL</span></div>
+          <div class="lang-tile"><span class="lang-code">UR</span><span>اردو (Urdu)</span><span class="rtl-tag">RTL</span></div>
+          <div class="lang-tile"><span class="lang-code">FA</span><span>فارسی (Farsi)</span><span class="rtl-tag">RTL</span></div>
+          <div class="lang-tile"><span class="lang-code">HI</span><span>हिन्दी (Indiano)</span></div>
           <div class="lang-tile"><span class="lang-code">UK</span><span>Українська</span></div>
           <div class="lang-tile"><span class="lang-code">SW</span><span>Kiswahili</span></div>
+          <div class="lang-tile"><span class="lang-code">SO</span><span>Soomaali</span></div>
           <div class="lang-tile"><span class="lang-code">TR</span><span>Türkçe</span></div>
         </div>
 
-        <div class="wa-card">
+        <div class="wa-card" style="padding: 11px 12px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <div style="display:flex; align-items:center; gap:8px;">
-              <div style="width:30px;height:30px;border-radius:10px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;">
+              <div style="width:28px;height:28px;border-radius:9px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;">
                 <i class="fa-brands fa-whatsapp"></i>
               </div>
               <div>
-                <div style="font-size: 11.5px; font-weight: 800; color: #14532d;">Condivisione Intelligente</div>
-                <div style="font-size: 9.5px; color: #15803d;">WhatsApp • Telegram • Email • Copia testo</div>
+                <div style="font-size: 11px; font-weight: 800; color: #14532d;">Condivisione Intelligente</div>
+                <div style="font-size: 9px; color: #15803d;">WhatsApp • Telegram • Email • Copia testo</div>
               </div>
             </div>
-            <span style="font-size: 9px; font-weight: 800; background:#fff; color:#15803d; padding:3px 8px; border-radius:999px; border:1px solid #86efac;">12 lingue</span>
+            <span style="font-size: 9px; font-weight: 800; background:#fff; color:#15803d; padding:3px 8px; border-radius:999px; border:1px solid #86efac;">14 lingue</span>
           </div>
 
-          <div class="wa-bubble">
-            <div style="font-weight: 800; color: var(--slate-900); margin-bottom: 3px;">*Ecco le informazioni per:* Servizio Mensa</div>
+          <div class="wa-bubble" style="margin-top: 7px; padding: 8px 10px; font-size: 9.5px;">
+            <div style="font-weight: 800; color: var(--slate-900); margin-bottom: 2px;">*Ecco le informazioni per:* Servizio Mensa</div>
             <div>📍 <strong>Indirizzo:</strong> Via ... , Como</div>
             <div>🔑 <strong>Accesso:</strong> Accesso libero / Con tessera</div>
             <div>🕒 <strong>Orari:</strong> Lun–Dom 12:00 – 13:30</div>
             <div>🗺️ <strong>Mappa:</strong> https://maps.google.com/...</div>
           </div>
 
-          <p style="font-size: 10px; color: #166534; margin-top: 8px; line-height: 1.38;">
-            Un volontario italiano può usare l'app in italiano e premere <strong>Condividi</strong> scegliendo ad esempio <em>Arabo, Inglese o Francese</em> per inviare il messaggio già tradotto.
+          <p style="font-size: 9.5px; color: #166534; margin-top: 6px; line-height: 1.35;">
+            Un volontario può consultare l'app in italiano e premere <strong>Condividi</strong> scegliendo ad esempio <em>Arabo, Farsi, Somalo o Inglese</em> per inviare il messaggio già tradotto.
           </p>
         </div>
       </div>
@@ -1762,24 +1746,19 @@
           </div>
         </div>
 
-        <div class="card" style="padding: 11px 13px; margin-top: auto;">
-          <div style="font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500); margin-bottom: 2px;">
-            Realtà ed Enti mappati nella Rete
+        <div class="card" style="padding: 14px 15px; margin-top: auto;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom: 6px;">
+            <div style="width:30px; height:30px; border-radius:9px; background:var(--brand-100); color:var(--brand-700); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0;">
+              <i class="fa-solid fa-handshake-angle"></i>
+            </div>
+            <div>
+              <div style="font-size: 11.5px; font-weight: 800; color: var(--slate-900);">Una rete cittadina aperta</div>
+              <div style="font-size: 9.5px; font-weight: 600; color: var(--slate-500);">In espansione continua sul territorio comasco</div>
+            </div>
           </div>
-          <div class="org-wrap">
-            <span class="org-pill"><span class="dot"></span>Coordinamento Vicini di Strada</span>
-            <span class="org-pill"><span class="dot"></span>Fondazione Caritas</span>
-            <span class="org-pill"><span class="dot"></span>Fondazione Somaschi</span>
-            <span class="org-pill"><span class="dot"></span>Incroci ODV</span>
-            <span class="org-pill"><span class="dot"></span>Piccola Casa Federico Ozanam</span>
-            <span class="org-pill"><span class="dot"></span>Parrocchia di Rebbio</span>
-            <span class="org-pill"><span class="dot"></span>ASCI Don Guanella / Suore Vincenziane</span>
-            <span class="org-pill"><span class="dot"></span>Osservatorio Giuridico Diritti Migranti</span>
-            <span class="org-pill"><span class="dot"></span>Associazione Lachesi</span>
-            <span class="org-pill"><span class="dot"></span>Como Accoglie</span>
-            <span class="org-pill"><span class="dot"></span>Legàmi</span>
-            <span class="org-pill"><span class="dot"></span>Coop. Sociale Symploké</span>
-          </div>
+          <p style="font-size: 10.5px; color: var(--slate-600); line-height: 1.45;">
+            La mappa raccoglie i servizi di associazioni, realtà parrocchiali, cooperative, unità di strada e sportelli cittadini, restando sempre aperta a integrare nuove realtà che si aggiungono al coordinamento.
+          </p>
         </div>
       </div>
 
@@ -1831,21 +1810,22 @@
           Un piccolo gesto,<br>un orientamento concreto
         </h2>
         <p style="font-size: 11.5px; color: rgba(240,253,247,0.88); line-height: 1.44; max-width: 94%;">
-          Inquadra il QR code con la fotocamera oppure tocca il pulsante qui sotto per aprire subito la Mappa dell'Accoglienza.
+          Inquadra il QR code con la fotocamera oppure tocca il pulsante qui sotto per aprire subito la Mappa dei Servizi.
         </p>
 
         <div class="qr-card" style="width: 100%; margin: 13px 0; padding: 15px 15px 14px;">
           <div class="qr-box" style="width: 142px; height: 142px; margin: 0 auto 8px; padding: 9px;">
-            <svg style="width:100%;height:100%;display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h35v35H0z"/><path stroke="#124d35" d="M1 1.5h7m2 0h1m2 0h2m3 0h7m2 0h7M1 2.5h1m5 0h1m4 0h5m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m5 0h5m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h4m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m2 0h6m3 0h1m5 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m6 0h1m3 0h1m1 0h1m1 0h1M1 9.5h1m1 0h5m3 0h1m2 0h3m1 0h2m3 0h3m1 0h5M2 10.5h3m1 0h1m2 0h2m1 0h2m3 0h5m2 0h1m2 0h2m1 0h4M1 11.5h9m2 0h2m2 0h2m3 0h3m2 0h2m1 0h1m1 0h2M1 12.5h6m2 0h1m2 0h1m2 0h3m2 0h3m6 0h5M2 13.5h2m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2M1 14.5h1m2 0h1m1 0h1m2 0h1m5 0h7m2 0h1m2 0h1m3 0h3M1 15.5h4m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m2 0h2m3 0h2M2 16.5h4m2 0h1m3 0h4m1 0h1m1 0h1m2 0h7m1 0h2M1 17.5h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h2m4 0h1m1 0h2m1 0h2m3 0h1M2 18.5h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h5m2 0h1m2 0h2m1 0h2m1 0h1M2 19.5h1m1 0h1m1 0h3m1 0h3m1 0h3m1 0h1m3 0h1m2 0h2m1 0h2m1 0h1M1 20.5h1m1 0h1m1 0h2m2 0h2m3 0h1m1 0h1m3 0h1m1 0h5m1 0h6M1 21.5h3m2 0h4m1 0h2m1 0h2m1 0h3m3 0h1m1 0h2m1 0h3m1 0h2M1 22.5h5m3 0h1m1 0h3m1 0h2m2 0h4m1 0h1m2 0h1m2 0h1m2 0h1M1 23.5h1m1 0h2m1 0h2m3 0h2m2 0h4m7 0h3m1 0h1m1 0h1M1 24.5h1m1 0h4m1 0h1m2 0h3m1 0h2m3 0h1m1 0h4m4 0h2M1 25.5h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h6m2 0h1M9 26.5h1m1 0h2m2 0h1m1 0h6m1 0h2m3 0h1m1 0h1m1 0h1M1 27.5h7m3 0h6m1 0h1m3 0h4m1 0h1m1 0h1m1 0h2M1 28.5h1m5 0h1m1 0h3m1 0h2m1 0h2m2 0h1m1 0h4m3 0h4M1 29.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h6m2 0h1M1 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h7m1 0h1m1 0h1m2 0h1m1 0h3M1 31.5h1m1 0h3m1 0h1m1 0h3m1 0h1m5 0h1m2 0h1m1 0h1m2 0h2M1 32.5h1m5 0h1m2 0h1m6 0h1m2 0h4m5 0h3M1 33.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+            <svg style="width:100%;height:100%;display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#124d35" d="M1 1.5h7m2 0h2m2 0h3m1 0h3m2 0h7M1 2.5h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m5 0h1m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h2m2 0h4m2 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h2m1 0h2m1 0h1m1 0h2m1 0h1M1 9.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h2m1 0h2m3 0h1m2 0h1M1 10.5h1m1 0h3m3 0h2m6 0h1m4 0h2m2 0h1m2 0h1M2 11.5h2m3 0h1m3 0h4m2 0h1m1 0h1m3 0h1m1 0h1m1 0h3M3 12.5h2m7 0h1m1 0h7m3 0h1m3 0h1M2 13.5h2m1 0h1m1 0h4m4 0h1m1 0h2m1 0h5m1 0h1m1 0h2M2 14.5h1m3 0h1m2 0h1m1 0h2m4 0h1m3 0h1m1 0h1m2 0h1m2 0h1M3 15.5h5m1 0h3m1 0h2m3 0h1m2 0h1m1 0h1m1 0h2m1 0h2M1 16.5h2m6 0h3m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1M3 17.5h1m1 0h4m3 0h2m3 0h2m1 0h1m1 0h3m1 0h1m1 0h2M2 18.5h3m5 0h1m2 0h2m2 0h1m3 0h3m2 0h2m1 0h1M1 19.5h1m3 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h4m2 0h2M2 20.5h1m1 0h3m1 0h2m1 0h5m2 0h3m3 0h1m1 0h1m1 0h1M1 21.5h1m1 0h8m4 0h1m2 0h1m1 0h6M9 22.5h1m1 0h2m2 0h1m1 0h2m1 0h2m3 0h1m1 0h3M1 23.5h7m2 0h5m2 0h1m2 0h2m1 0h1m1 0h2m1 0h2M1 24.5h1m5 0h1m8 0h3m2 0h1m3 0h2m2 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m2 0h5m2 0h2M1 26.5h1m1 0h3m1 0h1m2 0h3m4 0h1m2 0h2m2 0h2m1 0h3M1 27.5h1m1 0h3m1 0h1m1 0h3m3 0h1m3 0h4m1 0h3m2 0h1M1 28.5h1m5 0h1m2 0h6m2 0h2m1 0h2m5 0h1M1 29.5h7m1 0h3m3 0h1m2 0h1m1 0h2m2 0h1m3 0h2"/></svg>
+
           </div>
 
-          <a href="https://lorenzocarbone.github.io/portaleaccoglienzacomo/" target="_blank" class="cta-open-btn">
+          <a href="https://mappaservizi.vicinidistrada.it/" target="_blank" class="cta-open-btn">
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
             <span>Apri subito la Mappa Online</span>
           </a>
 
-          <a href="https://lorenzocarbone.github.io/portaleaccoglienzacomo/" target="_blank" class="url-pill">
-            https://lorenzocarbone.github.io/portaleaccoglienzacomo/
+          <a href="https://mappaservizi.vicinidistrada.it/" target="_blank" class="url-pill">
+            https://mappaservizi.vicinidistrada.it/
           </a>
         </div>
 

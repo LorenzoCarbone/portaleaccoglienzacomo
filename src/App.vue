@@ -15,6 +15,7 @@
       :t="t"
       @open-admin="openAdminModal = true"
       @open-tour="showTourModal = true"
+      @open-options="showOptionsModal = true"
       @open-app-modal="handleDownloadClick"
       @download-click="handleDownloadClick"
       @select-language="selectLanguage"
@@ -305,6 +306,18 @@
       @close="closeTourModal"
     />
 
+    <!-- Modale Opzioni & Accessibilità -->
+    <AccessibilityModal
+      :is-open="showOptionsModal"
+      :prefs="a11yPrefs"
+      :is-r-t-l="isRTL"
+      :t="t"
+      @close="showOptionsModal = false"
+      @reset="resetAccessibility"
+      @open-tour="showOptionsModal = false; showTourModal = true"
+      @go-news="showOptionsModal = false; handleTabChange('news')"
+    />
+
     <!-- Barra di Navigazione Fissa in Basso (Solo Mobile) -->
     <MobileBottomNav
       :active-tab="activeTab"
@@ -331,6 +344,7 @@ import { useAuth } from './composables/useAuth'
 import { useTags } from './composables/useTags'
 import { useNews } from './composables/useNews'
 import { useServices } from './composables/useServices'
+import { useAccessibility } from './composables/useAccessibility'
 import { supabase, alertsChannel } from './lib/supabase'
 
 // Components
@@ -349,6 +363,7 @@ import PwaInstallBanner from './components/layout/PwaInstallBanner.vue'
 import EmergencyAlertModal from './components/news/EmergencyAlertModal.vue'
 import LanguageWelcomeModal from './components/layout/LanguageWelcomeModal.vue'
 import GuidedTourModal from './components/layout/GuidedTourModal.vue'
+import AccessibilityModal from './components/layout/AccessibilityModal.vue'
 import MobileBottomNav from './components/layout/MobileBottomNav.vue'
 
 // 1. i18n
@@ -366,6 +381,9 @@ const {
   generateTemplateText,
   buildMultilangObjFromTemplate
 } = useI18n()
+
+const { a11yPrefs, resetAccessibility } = useAccessibility()
+const showOptionsModal = ref(false)
 
 const showLanguageWelcome = ref(!hasSavedLanguage.value)
 const showTourModal = ref(hasSavedLanguage.value && !localStorage.getItem('vicini_tour_done'))
@@ -537,6 +555,7 @@ const openAppModal = ref(false)
 const dismissedEmergencyIds = ref(new Set())
 
 const activeEmergencyNews = computed(() => {
+  if (!a11yPrefs.value.showEmergencyPopup) return null
   if (showLanguageWelcome.value || showTourModal.value) return null
   if (activeTab.value === 'news' || activeTab.value === 'admin_dashboard') return null
   if (!Array.isArray(globalNews.value) || globalNews.value.length === 0) return null

@@ -1,3 +1,92 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Scala testo accessibile */
+html.a11y-text-compact {
+  font-size: 13px !important;
+}
+@media (min-width: 640px) {
+  html.a11y-text-compact {
+    font-size: 14.5px !important;
+  }
+}
+
+html.a11y-text-large {
+  font-size: 16px !important;
+}
+@media (min-width: 640px) {
+  html.a11y-text-large {
+    font-size: 18px !important;
+  }
+}
+
+html.a11y-text-xlarge {
+  font-size: 18px !important;
+}
+@media (min-width: 640px) {
+  html.a11y-text-xlarge {
+    font-size: 20px !important;
+  }
+}
+
+/* Alto Contrasto */
+html.a11y-high-contrast body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+html.a11y-high-contrast .text-slate-400,
+html.a11y-high-contrast .text-slate-500,
+html.a11y-high-contrast .text-slate-600 {
+  color: #1e293b !important;
+}
+html.a11y-high-contrast .border-slate-200,
+html.a11y-high-contrast .border-slate-200\/90,
+html.a11y-high-contrast .border-slate-200\/80 {
+  border-color: #334155 !important;
+}
+html.a11y-high-contrast .card-shadow {
+  box-shadow: 0 0 0 2px #0f172a !important;
+}
+
+/* Modalità Daltonismo (Palette Blu / Arancio ad alta distinzione al posto di Verde / Rosso) */
+html.a11y-colorblind .bg-emerald-500,
+html.a11y-colorblind .bg-emerald-600,
+html.a11y-colorblind .bg-brand-600 {
+  background-color: #0369a1 !important;
+}
+html.a11y-colorblind .bg-emerald-50,
+html.a11y-colorblind .bg-brand-50 {
+  background-color: #e0f2fe !important;
+}
+html.a11y-colorblind .text-emerald-700,
+html.a11y-colorblind .text-brand-600,
+html.a11y-colorblind .text-brand-700 {
+  color: #075985 !important;
+}
+html.a11y-colorblind .bg-red-600,
+html.a11y-colorblind .bg-red-500 {
+  background-color: #c2410c !important;
+}
+html.a11y-colorblind .bg-red-50 {
+  background-color: #ffedd5 !important;
+}
+html.a11y-colorblind .text-red-700,
+html.a11y-colorblind .text-red-600 {
+  color: #9a3412 !important;
+}
+
+/* Scala di grigi */
+html.a11y-grayscale {
+  filter: grayscale(100%);
+}
+
+/* Riduci animazioni */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

@@ -62,11 +62,22 @@
         <button
           type="button"
           @click="$emit('open-tour')"
-          class="flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:px-3.5 sm:h-11 bg-brand-800 hover:bg-brand-700 rounded-xl text-brand-100 transition shadow-inner border border-brand-600/80 shrink-0 cursor-pointer active:scale-95"
+          class="flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:px-3 sm:h-11 bg-brand-800 hover:bg-brand-700 rounded-xl text-brand-100 transition shadow-inner border border-brand-600/80 shrink-0 cursor-pointer active:scale-95"
           :title="t('tour_btn_label')"
         >
           <i class="fa-solid fa-circle-question text-base text-emerald-300"></i>
           <span class="hidden lg:inline text-sm font-semibold">{{ t('tour_btn_label') }}</span>
+        </button>
+
+        <!-- Tasto Opzioni & Accessibilità -->
+        <button
+          type="button"
+          @click="$emit('open-options')"
+          class="flex items-center justify-center gap-1.5 h-10 sm:h-11 px-2.5 sm:px-3.5 bg-brand-800 hover:bg-brand-700 rounded-xl text-brand-100 transition shadow-inner border border-brand-600/80 shrink-0 cursor-pointer active:scale-95"
+          :title="t('a11y_btn_label')"
+        >
+          <i class="fa-solid fa-sliders text-base text-emerald-300"></i>
+          <span class="hidden xs:inline text-xs sm:text-sm font-semibold">{{ t('a11y_btn_label') }}</span>
         </button>
 
         <!-- Tasto Area Operatori -->
@@ -185,7 +196,7 @@ const props = defineProps({
   t: Function
 })
 
-const emit = defineEmits(['open-admin', 'open-app-modal', 'download-click', 'select-language', 'update:activeTab', 'open-tour'])
+const emit = defineEmits(['open-admin', 'open-app-modal', 'download-click', 'select-language', 'update:activeTab', 'open-tour', 'open-options'])
 
 const showLangMenu = ref(false)
 const logoLoadError = ref(false)
