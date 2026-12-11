@@ -93,6 +93,7 @@
 </template>
 
 <script setup>
+import NotoEmoji from '../common/NotoEmoji.vue'
 
 const props = defineProps({
   newsList: Array,
