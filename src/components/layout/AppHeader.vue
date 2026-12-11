@@ -3,7 +3,21 @@
     <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3 md:border-b md:border-brand-700/50">
       <!-- Logo e Titolo Proporzionato -->
       <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0" :class="{'space-x-reverse': isRTL}">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 flex items-center justify-center font-bold text-lg sm:text-xl backdrop-blur-sm text-emerald-300 shrink-0 shadow-inner border border-white/15">
+        <div
+          v-if="!logoLoadError"
+          class="h-10 sm:h-12 px-1.5 py-1 rounded-xl sm:rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-md ring-1 ring-white/40 overflow-hidden"
+        >
+          <img
+            src="https://www.vicinidistrada.it/wp-content/uploads/ViciniDiStrada_Rett.jpg"
+            alt="Vicini di Strada"
+            class="h-full w-auto max-w-[54px] sm:max-w-[64px] object-contain"
+            @error="logoLoadError = true"
+          >
+        </div>
+        <div
+          v-else
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 flex items-center justify-center font-bold text-lg sm:text-xl backdrop-blur-sm text-emerald-300 shrink-0 shadow-inner border border-white/15"
+        >
           <i class="fa-solid fa-hands-holding-circle"></i>
         </div>
         <div class="min-w-0 flex flex-col justify-center">
@@ -174,6 +188,7 @@ const props = defineProps({
 const emit = defineEmits(['open-admin', 'open-app-modal', 'download-click', 'select-language', 'update:activeTab', 'open-tour'])
 
 const showLangMenu = ref(false)
+const logoLoadError = ref(false)
 
 const handleSelectLanguage = (code) => {
   emit('select-language', code)
