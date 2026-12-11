@@ -121,12 +121,12 @@
     </div>
 
     <!-- Tab navigation (solo desktop/tablet: su mobile sta nella barra fissa in basso) -->
-    <div data-tour="desktop-nav" class="hidden md:block bg-brand-900 text-white w-full rounded-b-3xl">
-      <div class="max-w-[1600px] w-full mx-auto flex px-2 sm:px-4 lg:px-8 pt-2 gap-1 overflow-x-auto no-scrollbar">
+    <div data-tour="desktop-nav" class="hidden md:block bg-brand-50/70 border-t border-brand-100 w-full rounded-b-3xl">
+      <div class="max-w-[1600px] w-full mx-auto flex px-4 lg:px-8 py-2 gap-2 overflow-x-auto no-scrollbar">
         <button
           @click="$emit('update:activeTab', 'services')"
-          class="flex-1 py-2.5 px-3 rounded-t-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap transition"
-          :class="activeTab === 'services' ? 'bg-slate-50 text-brand-900 font-bold shadow' : 'text-brand-100 hover:bg-brand-800'"
+          class="flex-1 py-2.5 px-4 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer"
+          :class="activeTab === 'services' ? 'bg-brand-700 text-white font-bold shadow-sm' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80'"
         >
           <i class="fa-solid fa-layer-group"></i>
           <span>{{ t('tab_services') }}</span>
@@ -134,8 +134,8 @@
 
         <button
           @click="$emit('update:activeTab', 'news')"
-          class="flex-1 py-2.5 px-3 rounded-t-xl font-medium text-xs sm:text-sm flex items-center justify-center whitespace-nowrap transition"
-          :class="activeTab === 'news' ? 'bg-slate-50 text-brand-900 font-bold shadow' : 'text-brand-100 hover:bg-brand-800'"
+          class="flex-1 py-2.5 px-4 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center whitespace-nowrap transition cursor-pointer"
+          :class="activeTab === 'news' ? 'bg-amber-500 text-white font-bold shadow-sm' : 'text-slate-600 hover:text-amber-800 hover:bg-white/80'"
         >
           <div class="flex items-start">
             <div class="flex items-center gap-2">
@@ -148,18 +148,18 @@
 
         <button
           @click="$emit('update:activeTab', 'emergency')"
-          class="flex-1 py-2.5 px-3 rounded-t-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap transition"
-          :class="activeTab === 'emergency' ? 'bg-slate-50 text-brand-900 font-bold shadow' : 'text-brand-100 hover:bg-brand-800'"
+          class="flex-1 py-2.5 px-4 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer"
+          :class="activeTab === 'emergency' ? 'bg-red-600 text-white font-bold shadow-sm' : 'text-slate-600 hover:text-red-700 hover:bg-white/80'"
         >
-          <i class="fa-solid fa-triangle-exclamation text-warm-500"></i>
+          <i class="fa-solid fa-triangle-exclamation" :class="activeTab === 'emergency' ? 'text-white' : 'text-warm-500'"></i>
           <span>{{ t('tab_emergency') }}</span>
         </button>
 
         <button
           v-if="user"
           @click="$emit('update:activeTab', 'admin_dashboard')"
-          class="flex-1 py-2.5 px-3 rounded-t-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap transition bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50"
-          :class="activeTab === 'admin_dashboard' ? '!bg-emerald-600 !text-white font-bold shadow' : ''"
+          class="flex-1 py-2.5 px-4 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer"
+          :class="activeTab === 'admin_dashboard' ? 'bg-emerald-600 text-white font-bold shadow-sm' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'"
         >
           <i class="fa-solid fa-list-check"></i>
           <span class="hidden md:inline">Gestione</span>
