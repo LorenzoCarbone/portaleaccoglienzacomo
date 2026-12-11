@@ -145,6 +145,15 @@ const steps = [
     tipKey: 'tour_step1_tip1'
   },
   {
+    selector: '[data-tour="options-btn"]',
+    fixed: true,
+    icon: 'fa-solid fa-sliders',
+    badgeClass: 'bg-emerald-600',
+    titleKey: 'tour_step_options_title',
+    descKey: 'tour_step_options_desc',
+    tipKey: 'tour_step_options_tip1'
+  },
+  {
     selector: '[data-tour="search-area"]',
     fixed: false,
     icon: 'fa-solid fa-magnifying-glass',
@@ -270,7 +279,7 @@ const focusCurrentStep = async () => {
     const desiredTop = Math.max(96, Math.min(window.innerHeight * 0.28, window.innerHeight - 360))
     const targetScrollY = Math.max(0, window.scrollY + r.top - desiredTop)
     window.scrollTo({ top: targetScrollY, behavior: 'smooth' })
-  } else if (step.selector === '[data-tour="lang-btn"]') {
+  } else if (step.selector === '[data-tour="lang-btn"]' || step.selector === '[data-tour="options-btn"]') {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

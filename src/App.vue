@@ -297,6 +297,15 @@
       @select="handleInitialLanguageSelect"
     />
 
+    <!-- Modale Scelta Grandezza Caratteri al Primo Ingresso -->
+    <TextSizeWelcomeModal
+      :is-open="showTextSizeWelcome"
+      :prefs="a11yPrefs"
+      :is-r-t-l="isRTL"
+      :t="t"
+      @confirm="confirmTextSizeWelcome"
+    />
+
     <!-- Tour Guidato Interattivo -->
     <GuidedTourModal
       :is-open="showTourModal"
@@ -362,6 +371,7 @@ import InstallAppModal from './components/layout/InstallAppModal.vue'
 import PwaInstallBanner from './components/layout/PwaInstallBanner.vue'
 import EmergencyAlertModal from './components/news/EmergencyAlertModal.vue'
 import LanguageWelcomeModal from './components/layout/LanguageWelcomeModal.vue'
+import TextSizeWelcomeModal from './components/layout/TextSizeWelcomeModal.vue'
 import GuidedTourModal from './components/layout/GuidedTourModal.vue'
 import AccessibilityModal from './components/layout/AccessibilityModal.vue'
 import MobileBottomNav from './components/layout/MobileBottomNav.vue'
@@ -387,11 +397,26 @@ const { a11yPrefs, resetAccessibility } = useAccessibility()
 const showOptionsModal = ref(false)
 
 const showLanguageWelcome = ref(!hasSavedLanguage.value)
-const showTourModal = ref(hasSavedLanguage.value && !localStorage.getItem('vicini_tour_done'))
+const showTextSizeWelcome = ref(hasSavedLanguage.value && !localStorage.getItem('vicini_text_size_chosen'))
+const showTourModal = ref(
+  hasSavedLanguage.value &&
+  Boolean(localStorage.getItem('vicini_text_size_chosen')) &&
+  !localStorage.getItem('vicini_tour_done')
+)
 
 const handleInitialLanguageSelect = (code) => {
   selectLanguage(code)
   showLanguageWelcome.value = false
+  if (!localStorage.getItem('vicini_text_size_chosen')) {
+    showTextSizeWelcome.value = true
+  } else if (!localStorage.getItem('vicini_tour_done')) {
+    showTourModal.value = true
+  }
+}
+
+const confirmTextSizeWelcome = () => {
+  localStorage.setItem('vicini_text_size_chosen', 'true')
+  showTextSizeWelcome.value = false
   if (!localStorage.getItem('vicini_tour_done')) {
     showTourModal.value = true
   }
@@ -557,7 +582,7 @@ const dismissedEmergencyIds = ref(new Set())
 
 const activeEmergencyNews = computed(() => {
   if (!a11yPrefs.value.showEmergencyPopup) return null
-  if (showLanguageWelcome.value || showTourModal.value) return null
+  if (showLanguageWelcome.value || showTextSizeWelcome.value || showTourModal.value) return null
   if (activeTab.value === 'news' || activeTab.value === 'admin_dashboard') return null
   if (!Array.isArray(globalNews.value) || globalNews.value.length === 0) return null
   return globalNews.value.find(n => n.type === 'emergency' && !dismissedEmergencyIds.value.has(n.id)) || null
