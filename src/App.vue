@@ -34,13 +34,13 @@
       />
 
       <!-- Banner Compatto & Evidente Condivisione Sito / App -->
-      <div data-tour="share-banner" class="bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200/90 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-sm flex items-center justify-between gap-2.5 sm:gap-4">
+      <div data-tour="share-banner" class="bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200/90 rounded-2xl px-3.5 py-3 sm:px-5 sm:py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm sm:text-base shadow-sm shadow-emerald-600/20 shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm sm:text-base shadow-sm shadow-emerald-600/20 shrink-0">
             <i class="fa-solid fa-share-nodes"></i>
           </div>
-          <div class="min-w-0">
-            <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-tight">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug">
               {{ t('share_app_banner_title') }}
             </h3>
             <p class="hidden md:block text-xs text-slate-500 truncate mt-0.5">
@@ -51,7 +51,7 @@
         <button
           type="button"
           @click="openAppShareModal(currentLangCode)"
-          class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-sm shadow-emerald-600/25 transition active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-sm shadow-emerald-600/25 transition active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
         >
           <i class="fa-solid fa-paper-plane text-[11px] sm:text-xs"></i>
           <span>{{ t('share_app_btn') }}</span>

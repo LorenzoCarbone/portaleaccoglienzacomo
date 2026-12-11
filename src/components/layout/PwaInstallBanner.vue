@@ -8,8 +8,8 @@
       @click="$emit('open-modal')"
       title="Clicca per maggiori dettagli"
     >
-      <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center font-bold text-xl backdrop-blur-sm text-emerald-300 shrink-0">
-        <i class="fa-solid fa-hands-holding-circle"></i>
+      <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+        <img src="https://www.vicinidistrada.it/wp-content/uploads/ViciniDiStrada_Rett.jpg" alt="Vicini di Strada" class="w-full h-full object-contain">
       </div>
       <div class="min-w-0">
         <h4 class="font-bold text-sm leading-tight text-white flex items-center gap-1.5">
