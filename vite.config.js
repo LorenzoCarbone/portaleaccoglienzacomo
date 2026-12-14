@@ -11,7 +11,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'apple-touch-icon-v5.png', 'pwa-192x192-v5.png', 'pwa-512x512-v5.png', 'alert-emergency.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon-v6.png', 'pwa-192x192-v6.png', 'pwa-512x512-v6.png', 'alert-emergency.png'],
       manifest: {
         id: basePath,
         name: 'HELP APP COMO',
@@ -26,31 +26,31 @@ export default defineConfig({
         lang: 'it',
         icons: [
           {
-            src: 'pwa-192x192-v5.png',
+            src: 'pwa-192x192-v6.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'pwa-192x192-v5.png',
+            src: 'pwa-192x192-v6.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'maskable'
           },
           {
-            src: 'pwa-512x512-v5.png',
+            src: 'pwa-512x512-v6.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'pwa-512x512-v5.png',
+            src: 'pwa-512x512-v6.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
           },
           {
-            src: 'apple-touch-icon-v5.png',
+            src: 'apple-touch-icon-v6.png',
             sizes: '180x180',
             type: 'image/png'
           }
