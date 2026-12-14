@@ -11,11 +11,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'apple-touch-icon-v3.png', 'pwa-192x192-v3.png', 'pwa-512x512-v3.png', 'alert-emergency.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon-v4.png', 'pwa-192x192-v4.png', 'pwa-512x512-v4.png', 'alert-emergency.png'],
       manifest: {
         id: basePath,
-        name: 'HELP APP',
-        short_name: 'HELP APP',
+        name: 'HELP APP COMO',
+        short_name: 'HELP APP COMO',
         description: 'Mappa interattiva dei servizi per la grave marginalità a Como',
         theme_color: '#124d35',
         background_color: '#f8fafc',
@@ -26,31 +26,31 @@ export default defineConfig({
         lang: 'it',
         icons: [
           {
-            src: 'pwa-192x192-v3.png',
+            src: 'pwa-192x192-v4.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'pwa-192x192-v3.png',
+            src: 'pwa-192x192-v4.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'maskable'
           },
           {
-            src: 'pwa-512x512-v3.png',
+            src: 'pwa-512x512-v4.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'pwa-512x512-v3.png',
+            src: 'pwa-512x512-v4.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
           },
           {
-            src: 'apple-touch-icon-v3.png',
+            src: 'apple-touch-icon-v4.png',
             sizes: '180x180',
             type: 'image/png'
           }

@@ -8,9 +8,8 @@
       @click="$emit('open-modal')"
       title="Clicca per maggiori dettagli"
     >
-      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 text-white border border-brand-500/40 flex flex-col items-center justify-center leading-none font-extrabold tracking-tight shrink-0 shadow-sm select-none">
-        <span class="text-[11px]">HELP</span>
-        <span class="text-[10px] mt-0.5">APP</span>
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 text-white border border-brand-500/40 flex items-center justify-center shrink-0 shadow-sm">
+        <i class="fa-solid fa-map-location-dot text-xl"></i>
       </div>
       <div class="min-w-0">
         <h4 class="font-bold text-sm leading-tight text-white flex items-center gap-1.5">
