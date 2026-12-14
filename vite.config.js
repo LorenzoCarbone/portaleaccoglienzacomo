@@ -14,8 +14,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'alert-emergency.png'],
       manifest: {
         id: basePath,
-        name: 'Vicini di Strada Como',
-        short_name: 'ViciniDiStrada',
+        name: 'HELP APP',
+        short_name: 'HELP APP',
         description: 'Mappa interattiva dei servizi per la grave marginalità a Como',
         theme_color: '#124d35',
         background_color: '#f8fafc',

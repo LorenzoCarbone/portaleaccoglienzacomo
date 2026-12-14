@@ -15,7 +15,7 @@
             <span class="text-[10px] mt-0.5">APP</span>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base leading-tight">Vicini di Strada</h3>
+            <h3 class="font-bold text-slate-900 text-base leading-tight">HELP APP</h3>
             <p class="text-xs text-slate-500 font-medium">{{ t('header_subtitle') }}</p>
           </div>
         </div>
